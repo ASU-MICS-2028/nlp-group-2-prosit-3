@@ -9,7 +9,7 @@ their notes and have them transcribed into the system.
 
 They hired a consultant, who said they could use a type of neural network called a recurrent neural network (RNN).
 The consultant also mentioned an open dataset, AfriSpeech200:
-https://huggingface.co/datasets/intronhealth/afrispeech-200
+https://huggingface.co/datasets/evie-8/afrispeech-200 (agreed in class)
 
 Ayamra put out a call for AI technologists to build their dictation system **and help them understand it**.
 We bid and were selected as their AI technologist.
