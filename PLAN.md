@@ -8,9 +8,11 @@ Status values: todo | doing | blocked | done. Stage: day 0 (repo setup). Target 
 | Data | Elise | Perfect |
 | Models | Perfect | Elise |
 | Evaluation | Opei | Nana |
-| Demo + deployment | Nana | Opei |
+| Demo + deployment | Opei (covering Nana from 1 Dec) | Nana |
 | Integrator (checks every report claim vs evidence) | Nana (Elise checks Nana's own numbers) | |
 | Final repo check sign-off | Elise | |
+
+Cover note (1 Dec): Nana's laptop is broken, so Opei covers every row Nana owns until Nana is back. Nana's name stays in brackets so the work can be handed back.
 
 Rotation rule: everyone runs the whole pipeline once on 10 clips and writes one Section B paragraph about a stage they don't own.
 
@@ -26,13 +28,13 @@ Rotation rule: everyone runs the whole pipeline once on 10 clips and writes one 
 ## Must
 | ID | Task | Owner | Blocked-by | Done-when | Status |
 |---|---|---|---|---|---|
-| M0 | Decision spike (2 h max): model, subset, WER method, demo tool | all | none | 4 ADRs in docs/decisions.md | done (team agreed to proposals 2026-12-01; formal ADR acceptance pending) |
-| M1 | Report answers Q1-Q3 with citations | Q1 Perfect, Q2 Opei, Q3 Elise | none (write skeleton day 1) | outline slots filled, every claim cited | todo |
+| M0 | Decision spike (2 h max): model, subset, WER method, demo tool | all | none | 4 ADRs in docs/decisions.md | doing |
+| M1 | Report answers Q1-Q3 with citations | Q1 Perfect, Q2 Opei, Q3 Elise | none (write skeleton day 1) | outline slots filled, every claim cited | doing (Q1 AI draft: report/sections/02-q1-rnns.md) |
 | D1 | Subset loader + manifest script (no audio committed) | Elise | M0 | script reproduces the subset from a seed | todo |
 | E1 | WER function + pytest, works on a fake CSV | Opei | none | tests pass on the worked example in knowledge/understanding.md | done (branch e1-wer; evidence/e1-wer-pytest.txt) |
 | M2 | One real AfriSpeech clip transcribed, WER measured | Perfect | M0, D1 (fallback: any public sample clip) | row in experiments/log.md + file in evidence/ | todo |
-| M3 | Small demo (audio in, text out) | Nana | M2 (fallback: stub model) | demo runs; bad-audio and empty-transcript cases handled | todo |
-| M4 | Q4 section: can we build it | Nana | M2, M3 | written with evidence links | todo |
+| M3 | Small demo (audio in, text out) | Opei (for Nana) | M2 (fallback: stub model) | demo runs; bad-audio and empty-transcript cases handled | doing (input checks + stub merged in #2; Gradio page + Whisper adapter in #9; whisper-small ran end to end in Colab on 1 self-recorded clip, evidence/m3-whisper-small-colab-run1.txt) |
+| M4 | Q4 section: can we build it | Opei (for Nana) | M2, M3 | written with evidence links | todo |
 | S1 | Small RNN/CTC baseline vs pretrained transformer, SAME subset, split, metric | Perfect + Opei | D1, M2, E1 | both rows in experiments/log.md, hardware and seed noted | todo |
 
 ## Should
@@ -44,7 +46,7 @@ Rotation rule: everyone runs the whole pipeline once on 10 clips and writes one 
 ## Could (cut from the bottom first)
 | ID | Task | Owner | Blocked-by | Done-when | Status |
 |---|---|---|---|---|---|
-| C3 | Deployment | Nana | M3 | reachable demo | todo |
+| C3 | Deployment | Opei (for Nana) | M3 | reachable demo | todo |
 
 ## Deliverables checklist
 | Item | Owner | Proof file | Status |

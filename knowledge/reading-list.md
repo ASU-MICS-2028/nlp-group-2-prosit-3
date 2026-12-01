@@ -14,5 +14,10 @@ Add a source here only when we actually use it. Status: sure | check it exists |
 | Olatunji et al. (2023), AfriSpeech-200: Pan-African Accented Speech Dataset for Clinical and General Domain ASR, TACL (arXiv 2310.00274) | ADR-1 model choice (Table 4 benchmark), Q2 | verified 2026-12-01 (Table 4 read via web fetch; check in PDF before citing) | Perfect + Claude |
 | openai/whisper-small model card (https://huggingface.co/openai/whisper-small) | ADR-1 main model: size, licence, 30 s limit | verified 2026-12-01 | Perfect + Claude |
 | facebook/wav2vec2-base-960h model card (https://huggingface.co/facebook/wav2vec2-base-960h) | ADR-1 optional model | verified 2026-12-01 | Perfect + Claude |
+| Elman (1990), Finding structure in time, Cognitive Science 14(2) | Q1: what an RNN is | exists, details confirmed 2026-12-01; full text not read | |
+| Bengio, Simard & Frasconi (1994), Learning long-term dependencies with gradient descent is difficult, IEEE TNN 5(2) | Q1: vanishing gradients | exists, abstract confirmed 2026-12-01; full text not read | |
+| Hochreiter & Schmidhuber (1997), Long short-term memory, Neural Computation 9(8) | Q1: LSTM | exists, abstract confirmed 2026-12-01; full text not read | |
+| Graves, Fernández, Gomez & Schmidhuber (2006), Connectionist temporal classification, ICML | Q1: CTC | exists, listing confirmed 2026-12-01; abstract and full text not read | |
+| Graves, Mohamed & Hinton (2013), Speech recognition with deep recurrent neural networks, ICASSP (arXiv 1303.5778) | Q1: RNNs for speech, 17.7% TIMIT | exists, abstract confirmed 2026-12-01; full text not read | |
 
 Candidates (not yet used, see knowledge/understanding.md section 6).

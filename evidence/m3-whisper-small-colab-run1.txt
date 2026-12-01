@@ -1,0 +1,40 @@
+# M3 evidence: first real-model run, whisper-small zero-shot in the Gradio demo (Colab)
+
+- Date: 2026-12-01. Who: Opei (Kobina), covering Nana's M3.
+- Model: openai/whisper-small via `DEMO_MODEL=openai/whisper-small`, branch m3-whisper-demo, Google Colab (GPU runtime; exact GPU not recorded).
+- Audio: ONE clip, Kobina reading a made-up clinical note into the microphone. 44,100 Hz, converted to 16,000 Hz by the input checks
+  (screenshot: evidence/m3-demo-whisper-small-colab.png). The audio file is not committed (repo rule: no audio).
+- Reference = the script that was read, starting with "So" (Kobina confirmed he said "So" first) and with blood pressure "thirty over eighty-five" (Kobina confirmed he said 30, not the script's 130). Both corrections made 1 Dec after the first log. Kobina said "treatment" in place of the drug name "artemether-lumefantrine"
+  because he could not pronounce it, so the reference uses "treatment". The reference now follows what Kobina says he said; no one
+  has listened back to the recording word by word.
+- This is NOT an AfriSpeech result and NOT a benchmark: one speaker, one clip, one take. It shows the pipeline works end to end.
+
+## WER with our code (src/evaluation/wer.py, ADR-3 normalisation: numbers NOT converted)
+$ python -m evaluation.wer evidence/m3-whisper-small-colab-run1.csv
+group | N | S | D | I | WER
+---|---|---|---|---|---
+ALL | 39 | 6 | 4 | 0 | 0.2564
+
+Note: ADR-3 splits hyphens, so "forty-two" and "eighty-five" are 2 reference words each (N = 39).
+
+## Every non-matching step (from count_errors(...).alignment)
+- del: 'a' -> ''
+- del: 'forty' -> ''
+- sub: 'two' -> '42'
+- sub: 'presenting' -> 'presenter'
+- del: 'for' -> ''
+- sub: 'thirty' -> '30'
+- del: 'eighty' -> ''
+- sub: 'five' -> '85'
+- sub: 'start' -> 'status'
+- sub: 'three' -> 'few'
+
+## Same clip if the reference wrote numbers as digits (42, 30, 85): side check only, NOT the ADR-3 number
+N = 37, S = 3, D = 2, I = 0, WER = 0.1351
+
+## What the errors mean clinically
+- Numbers (age 42, blood pressure 30 over 85) came out right; they only differ in format (digits vs words).
+- "for three days" (treatment duration) became "for few days": a wrong duration, the most important error here.
+- "Start" became "status": the instruction verb is lost.
+- 5 of the 10 ADR-3 errors are only number format (words in the script, digits in the output). This is the
+  ADR-3 trade-off ("Gave up: number rules"); the team should decide on it before M2 numbers are reported.

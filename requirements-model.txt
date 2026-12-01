@@ -1,0 +1,5 @@
+# Extra packages for the real model and the demo page (not needed for the tests).
+# Install: pip install -r requirements.txt -r requirements-model.txt
+gradio==6.31.0
+transformers==5.22.2
+torch==2.15.0
