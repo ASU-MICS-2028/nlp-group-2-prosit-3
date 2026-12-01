@@ -6,6 +6,9 @@ We ask whether RNNs (the consultant's advice) are the right tool for AfriSpeech-
 - **GitHub:** https://github.com/ASU-MICS-2028/nlp-group-2-prosit-3 (also goes on page 1 of the report and slides)
 - **Team:** Perfect, Opei, Elise, Nana (ICS554, Ashesi)
 - **Start here:** [knowledge/understanding.md](knowledge/understanding.md) explains the ask and the mental model.
-- **How to run:** TBD (filled in when the first code lands)
+- **How to run:**
+  - Tests: `pip install -r requirements.txt` then `pytest`
+  - Demo page: `pip install -r requirements-model.txt`, then from `src/`: `DEMO_MODEL=openai/whisper-small python -m demo.app` (`DEMO_MODEL=stub` needs no download)
+  - Score a model on clips: `python -m evaluation.run_eval manifest.csv --model openai/whisper-small --out evidence/<run-name> --by accent` (manifest columns: `id, audio_path, reference, accent, domain`)
 
 Current stage → see [PLAN.md](PLAN.md)
