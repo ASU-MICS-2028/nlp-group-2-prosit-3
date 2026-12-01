@@ -23,6 +23,20 @@ The model is not broken; the *score* does not transfer. From AfriSpeech-200 Tabl
   (accents + clinical words). That is why M2 measures WER on real AfriSpeech clips.
 - Report use: Q2 (pros/cons of approaches) and Q3 (recommendation). These are paper numbers, not ours.
 
+## M2: first real transcription (runs m2-pilot-1 and m2-pilot-2, 2026-12-01)
+- Code: `src/models/transcribe.py` finds a clip by `audio_id` in one parquet file of evie-8/afrispeech-200,
+  downloads only the row group that holds it (not the 500 MB file), resamples to 16 kHz, runs the model through the
+  team's shared adapter (`src/demo/whisper_model.py`) and writes a CSV for `evaluation.wer`.
+  Tests: `tests/test_transcribe.py` (no downloads).
+- Result: reference `rickets in growing children 2.` vs hypothesis `Rickets in growing children too, full stop.`
+  → WER 3/5 = 0.60 (1 S: 2→too; 2 I: full, stop). Reproduced exactly with the team's pinned versions.
+- Lesson: every clinical word was right; the errors are dictation habits (number spoken as a word, punctuation
+  spoken aloud). Opei's self-recorded run (m3-colab-1) hit the same number-format issue. Doctors dictate like this,
+  so Ayamra's system needs a rule for spoken punctuation and numbers (link to ADR-3 "gave up: number rules").
+- Speed: 14 s on the laptop CPU to load the cached model and transcribe a 4 s clip. Fetching the clip over the
+  network took 102 s; the first run also downloaded the 927 MB model.
+- Limits: one 4-second clip = workflow check, not performance.
+
 ## How to check it
 - Open the AfriSpeech-200 paper (arXiv 2310.00274), Table 4, and compare the numbers quoted in ADR-1.
 - Open the whisper-small model card and find the size table and the "up to 30s" sentence.

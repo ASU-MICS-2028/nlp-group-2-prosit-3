@@ -1,0 +1,90 @@
+# Our journey, A to Z
+
+The story of how we built this, in plain words: what we tried, what went wrong, and what we did about it.
+Status lives in PLAN.md and numbers in experiments/log.md; this file is the *why* and the *how it went*.
+
+**How to add an entry** (every teammate's AI does this at the end of a session with real progress):
+- Heading: `### YYYY-MM-DD · <Name> (<Role>) · <short title>`. Roles as in PLAN.md: Data, Models, Evaluation, Demo.
+- A few sentences, like telling a friend: what we did, what went wrong, what we did about it, what we learned.
+- Append at the bottom. Never rewrite someone else's entry.
+
+---
+
+### 2026-11-19 · Perfect (Models) · Understanding the job before touching code
+Ayamra, a network of African hospitals, wants doctors to dictate notes. A consultant told them to use RNNs and the
+AfriSpeech-200 dataset. Our job is to check that advice, not just follow it. So before any code, we wrote the ask and a
+mental model of speech recognition (sound → features → encoder → letters → text) into `knowledge/understanding.md`.
+Prosit 2 taught us we lose time keeping status in three places and writing the report last, so this time we set up one
+plan file, a decision log, and a report outline with empty "TBD" result slots from day one.
+
+### 2026-11-19 · Perfect (Models) · Splitting the work
+We split by area: data (Elise), models (Perfect), evaluation (Opei), demo (Nana), each with a backup. The first draft
+put Perfect on the frontend, but this is an NLP course, so she moved to the core models work. Every task got a fallback
+input (a fake CSV for the WER code, a stub model for the demo) so nobody is stuck waiting for someone else.
+
+### 2026-11-21 · Perfect (Models) · The brief beats our template
+We started from a general prompt used for earlier Prosits. It assumed things this Prosit doesn't have, like a separate
+"Section A" topic list. We went back to the PDF and made it the only source of requirements.
+
+### 2026-11-21 · Perfect (Models) · First push, wrong GitHub account
+The first push failed with "permission denied": the laptop had a different GitHub account saved. SSH keys for the
+right personal account already existed, so we pointed the repo at those and it worked. Lesson: check who git thinks
+you are before pushing.
+
+### 2026-11-24 · Opei (Evaluation) · Our own WER scorer
+Opei built a word error rate scorer we can explain line by line, with hand-worked tests and a cross-check against the
+`jiwer` library. It runs on a fake CSV, so it didn't have to wait for real data. Perfect re-ran the tests: 18 passed.
+
+### 2026-11-24 · Nana (Demo) · Making the demo safe before making it smart
+Nana built the demo's input checks before any real model: no file, empty file, not audio, silence, too long, wrong
+sample rate, model crash, out of memory. Every transcript carries a warning that a clinician must check it, because a
+wrong drug name or dose can hurt a patient. Perfect re-ran the tests: 19 passed.
+
+### 2026-11-24 · Perfect (Models) · Viva questions: from rule to help
+We went back and forth: mandatory, then optional. We settled on this: after each task the AI offers 5 viva questions
+*with* answers, so teammates who didn't build that part can study them too, marked "AI draft" until a human checks them.
+
+### 2026-11-24 · Elise (Data) · The official dataset needed an application
+The official dataset, `intronhealth/afrispeech-200`, requires applying for access and waiting, and we didn't have
+that time. In class the lecturer agreed we could use a public copy, `evie-8/afrispeech-200`. Elise listened to clips in
+the Hugging Face viewer and picked a pilot: a clinical clip in a Setswana accent starting "rickets in growing children".
+*(Written by Perfect's AI from Elise's notes; Elise, add to or correct this.)*
+
+### 2026-12-01 · Perfect (Models) · Choosing the model from evidence, not memory
+We read the AfriSpeech-200 paper (Olatunji et al., 2023). Its Table 4 changed our thinking: wav2vec2-large-960h gets
+6% of words wrong on American audiobooks but 72% on African accented speech; Whisper-small goes from 17% to 39%. Every
+model does worse on clinical than on general speech. A famous benchmark score doesn't tell you how a model will do for
+Ayamra's doctors (domain shift). We proposed (ADR-1): Whisper-small used as-is, against our own small RNN (LSTM + CTC),
+the consultant's approach, on the same clips with the same WER code.
+
+### 2026-12-01 · Perfect (Models) · Writing Q1: what are RNNs?
+We drafted the RNN section with a tiny worked example (a sound at step 1 fades: 0.462 → 0.354 → 0.276), why plain
+RNNs forget (vanishing gradients), how LSTMs fix it, and how RNN + CTC turns audio into text. Each source was confirmed
+to exist from its abstract; we still have to read the full papers.
+
+### 2026-12-01 · Perfect (Models) · The lecturer asks: what models, what architecture, what strategy?
+Our answer: we test the consultant's advice instead of assuming it. A pretrained transformer (Whisper-small) against
+our own small RNN, same clips, same scorer, overall and clinical vs general; fine-tune if time allows.
+
+### 2026-12-01 · Perfect (Models) · Getting one clip out of a huge dataset
+Harder than expected. The laptop's disk was 98% full, so downloading even the `dev` part (~2.8 GB) was out. The usual
+"streaming" loader hung for 6+ minutes, so we stopped it. Hugging Face's online search said its index was "still
+loading". What worked: the data is stored as Parquet files, which let you read one column at a time. We read only the
+small text columns of the 6 `dev` files (~2.7 minutes), found the clip and its exact ID, and confirmed the real column
+names and that no access token is needed. The clip: "rickets in growing children 2.", Setswana, clinical, 4.1 seconds.
+Then we wrote `src/models/transcribe.py`, which downloads only the small chunk holding that clip, runs the model and
+writes a CSV for Opei's scorer. 42 tests passed.
+
+### 2026-12-01 · Perfect (Models) · Our first real number, and a surprise
+Whisper-small heard "Rickets in growing children too, full stop." The reference was "rickets in growing children 2."
+That's a WER of 0.60 (3 errors in 5 words), but every medical word was right. The speaker said the number "two" and
+said the full stop out loud, the way people dictate. So the errors come from how dictation gets written down, not
+from accents or medical words. That's a real requirement for Ayamra: turn spoken punctuation and numbers into
+written form. The first run took 5.4 minutes, almost all of it downloading the 927 MB model.
+
+Meanwhile Opei, covering for Nana whose laptop broke, had built the real demo page, a shared Whisper adapter and an
+evaluation runner, and ran Whisper on his own voice in Colab. He hit the same number problem. So we threw away our
+own copy of the Whisper code and used his adapter, so the demo, M2 and the RNN comparison all use identical
+settings. We re-ran the clip with the team's pinned library versions: exactly the same transcript and WER. And once
+the model was downloaded, transcribing on the laptop CPU took only 14 seconds. It's one clip, so it proves the
+pipeline works, not how good the model is.
