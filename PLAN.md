@@ -34,6 +34,7 @@ Rotation rule: everyone runs the whole pipeline once on 10 clips and writes one 
 | E1 | WER function + pytest, works on a fake CSV | Opei | none | tests pass on the worked example in knowledge/understanding.md | done (branch e1-wer; evidence/e1-wer-pytest.txt) |
 | M2 | One real AfriSpeech clip transcribed, WER measured | Perfect | M0, D1 (fallback: any public sample clip) | row in experiments/log.md + file in evidence/ | done (m2-pilot-1/-2: WER 0.600 on 1 pilot clip; workflow check only) |
 | M3 | Small demo (audio in, text out) | Opei (for Nana) | M2 (fallback: stub model) | demo runs; bad-audio and empty-transcript cases handled | doing (input checks + stub merged in #2; Gradio page + Whisper adapter in #9; whisper-small ran end to end in Colab on 1 self-recorded clip, evidence/m3-whisper-small-colab-run1.txt) |
+| R1 | Report assembly: section skeletons, integrator checks (every claim vs evidence), intro + conclusion | Nana (Elise checks Nana's sections) | none | every section file exists; every section has a row in report/integrator-checks.md with all issues fixed | doing (skeletons in report/sections/; Q1 checked 2026-12-01: 9 issues sent to Perfect) |
 | M4 | Q4 section: can we build it | Opei (for Nana) | M2, M3 | written with evidence links | todo |
 | S1 | Small RNN/CTC baseline vs pretrained transformer, SAME subset, split, metric | Perfect + Opei | D1, M2, E1 | both rows in experiments/log.md, hardware and seed noted | todo |
 
