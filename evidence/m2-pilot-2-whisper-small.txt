@@ -1,0 +1,13 @@
+# M2 pilot rerun via shared adapter (src/demo/whisper_model.py), 2026-12-01 16:45 UTC, pinned requirements-model.txt
+# command: PYTHONPATH=src .venv/bin/python -m models.transcribe --file data/dev-00000-of-00006.parquet --audio-id e80c5101-4c8e-490b-bf7d-04bc453063c0/8cfc67a8f4f2af62f713e3641ee103ff --out evidence/m2-pilot-2-whisper-small.csv
+model: openai/whisper-small
+clip: e80c5101-4c8e-490b-bf7d-04bc453063c0/8cfc67a8f4f2af62f713e3641ee103ff (4.1 s, setswana, clinical)
+reference:  rickets in growing children 2.
+hypothesis: Rickets in growing children too, full stop.
+load 102.2 s, transcribe 14.1 s (includes model load)
+hardware: macOS-27.0-arm64-arm-64bit arm, CPU
+wrote evidence/m2-pilot-2-whisper-small.csv
+
+group | N | S | D | I | WER
+---|---|---|---|---|---
+ALL | 5 | 1 | 0 | 2 | 0.6000
