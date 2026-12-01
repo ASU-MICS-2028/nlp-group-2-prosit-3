@@ -9,3 +9,4 @@
 | 2026-12-01 | Perfect | Q1 section draft (RNNs, LSTM, CTC) + 5 sources confirmed from abstracts | Claude Code | TBD: read each abstract, rewrite draft in own words; worked example re-computed in Python |
 | 2026-12-01 | Opei | M3 Gradio page, Whisper adapter, eval runner (covering Nana) | Claude Code | TBD: run the demo with whisper-small on the laptop and read every line |
 | 2026-12-01 | Nana | R1 report section skeletons + integrator check of Q1 (02-q1-rnns.md) | Claude Code | TBD: re-read each Q1 issue against the draft; re-run the worked example by hand |
+| 2026-12-01 | Nana | R1 viva practice: 5 questions with answers in learnings/report-integration.md | Claude Code | TBD: read each answer against the files it cites, then add 'checked by' |
