@@ -1,0 +1,65 @@
+# M3 evidence: demo + eval runner tests (branch m3-whisper-demo, before commit)
+
+Date: 2026-12-01. Python 3.13.18, gradio 6.31.0 installed for test_app; transformers/torch NOT installed (cloud machine cannot download models).
+
+$ pytest -v
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0
+rootdir: <repo root>
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 51 items / 1 skipped
+
+tests/test_app.py::test_good_clip_shows_transcript_and_draft_warning PASSED [  1%]
+tests/test_app.py::test_no_audio_shows_message PASSED                    [  3%]
+tests/test_app.py::test_crashing_model_shows_message PASSED              [  5%]
+tests/test_app.py::test_resample_note_is_shown PASSED                    [  7%]
+tests/test_app.py::test_page_builds_when_gradio_is_installed PASSED      [  9%]
+tests/test_audio_checks.py::test_good_16k_mono_passes_unchanged PASSED   [ 11%]
+tests/test_audio_checks.py::test_44k_is_downsampled_with_note PASSED     [ 13%]
+tests/test_audio_checks.py::test_8k_is_upsampled_with_warning PASSED     [ 15%]
+tests/test_audio_checks.py::test_stereo_is_mixed_to_mono PASSED          [ 17%]
+tests/test_audio_checks.py::test_no_file_given[None] PASSED              [ 19%]
+tests/test_audio_checks.py::test_no_file_given[] PASSED                  [ 21%]
+tests/test_audio_checks.py::test_missing_file PASSED                     [ 23%]
+tests/test_audio_checks.py::test_zero_byte_file PASSED                   [ 25%]
+tests/test_audio_checks.py::test_not_audio_file PASSED                   [ 27%]
+tests/test_audio_checks.py::test_valid_header_but_no_frames PASSED       [ 29%]
+tests/test_audio_checks.py::test_too_long PASSED                         [ 31%]
+tests/test_audio_checks.py::test_silent PASSED                           [ 33%]
+tests/test_pipeline.py::test_good_audio_gives_text_and_draft_warning PASSED [ 35%]
+tests/test_pipeline.py::test_resample_note_reaches_the_result PASSED     [ 37%]
+tests/test_pipeline.py::test_bad_audio_gives_message_not_crash PASSED    [ 39%]
+tests/test_pipeline.py::test_empty_transcript_is_flagged PASSED          [ 41%]
+tests/test_pipeline.py::test_model_returning_none_is_flagged PASSED      [ 43%]
+tests/test_pipeline.py::test_model_crash_gives_message PASSED            [ 45%]
+tests/test_pipeline.py::test_out_of_memory_gives_message PASSED          [ 47%]
+tests/test_run_eval.py::test_paths_are_relative_to_the_manifest PASSED   [ 49%]
+tests/test_run_eval.py::test_failed_clip_is_kept_and_scored_as_all_deletions PASSED [ 50%]
+tests/test_run_eval.py::test_summary_and_csv PASSED                      [ 52%]
+tests/test_run_eval.py::test_missing_column_and_empty_reference_fail_loudly PASSED [ 54%]
+tests/test_run_eval.py::test_cli_with_stub_model PASSED                  [ 56%]
+tests/test_wer.py::test_worked_example_from_understanding_md PASSED      [ 58%]
+tests/test_wer.py::test_self_test_question_3 PASSED                      [ 60%]
+tests/test_wer.py::test_identical_is_zero PASSED                         [ 62%]
+tests/test_wer.py::test_case_and_punctuation_do_not_count PASSED         [ 64%]
+tests/test_wer.py::test_numbers_are_not_converted PASSED                 [ 66%]
+tests/test_wer.py::test_empty_hypothesis_is_all_deletions PASSED         [ 68%]
+tests/test_wer.py::test_wer_can_exceed_one PASSED                        [ 70%]
+tests/test_wer.py::test_empty_reference_raises PASSED                    [ 72%]
+tests/test_wer.py::test_alignment_lists_each_step PASSED                 [ 74%]
+tests/test_wer.py::test_corpus_wer_is_not_the_mean_of_clip_wers PASSED   [ 76%]
+tests/test_wer.py::test_apostrophe_and_unicode_kept_as_one_word PASSED   [ 78%]
+tests/test_wer.py::test_fake_csv_overall_and_grouped PASSED              [ 80%]
+tests/test_wer.py::test_missing_column_fails_loudly PASSED               [ 82%]
+tests/test_wer.py::test_empty_reference_row_fails_loudly PASSED          [ 84%]
+tests/test_wer.py::test_empty_hypothesis_cell_is_allowed PASSED          [ 86%]
+tests/test_wer.py::test_unknown_group_column_fails PASSED                [ 88%]
+tests/test_wer.py::test_cli_prints_table PASSED                          [ 90%]
+tests/test_whisper_model.py::test_adapter_passes_audio_and_settings_and_strips_text PASSED [ 92%]
+tests/test_whisper_model.py::test_model_is_loaded_once_for_many_clips PASSED [ 94%]
+tests/test_whisper_model.py::test_missing_text_key_gives_empty_string PASSED [ 96%]
+tests/test_whisper_model.py::test_stub_is_the_default PASSED             [ 98%]
+tests/test_whisper_model.py::test_real_model_needs_transformers_installed PASSED [100%]
+
+======================== 51 passed, 1 skipped in 2.94s =========================
