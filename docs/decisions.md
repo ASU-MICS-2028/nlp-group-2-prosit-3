@@ -12,7 +12,8 @@ Accepted ADRs are never edited, only superseded by a new one. Status: proposed |
 - Options considered (cost, risk):
 
 ## Open decisions (filled by the M0 spike)
-- ADR-1: pretrained model(s) feasible on free compute
+- ADR-1: pretrained model(s) feasible on free compute (draft below, proposed by Perfect for the M0 spike)
+- ADR-2: AfriSpeech-200 subset (size, accents, split, seed)
 - ADR-3: how we compute WER (library or our own, text normalisation rules)
 - ADR-4: demo tool
 
@@ -72,3 +73,39 @@ Accepted ADRs are never edited, only superseded by a new one. Status: proposed |
   - Notebook only (Colab): zero setup. Risk: not a real "audio in, text out" app for doctors; disconnects; weak for Q4.
 - To check before accepting: Gradio Audio component docs (current version), Hugging Face Spaces free hardware limits,
   Streamlit audio input docs. Nobody has opened these yet for this ADR.
+
+### ADR-1: which models we run (M2, S1)
+- Status: proposed (needs team agreement at the M0 spike; not accepted)
+- Date: 2026-12-01
+- Chose:
+  - Main model (M2): `openai/whisper-small`, zero-shot (no training on our data). Fallback if too slow or out of
+    memory on our compute: `openai/whisper-base` or `openai/whisper-tiny` (same code, smaller).
+  - Contrast model (S1): our own small RNN (LSTM) + CTC, trained from scratch on a small subset. This is the
+    consultant's suggestion, so Q2 gets our own RNN-vs-transformer measurement on the SAME clips, split and WER code.
+  - Optional (Could): `facebook/wav2vec2-base-960h` (CTC like our RNN, but pretrained) to separate "pretrained or not".
+- Why (facts read 2026-12-01 from the sources below; our own numbers do not exist yet):
+  - In the AfriSpeech-200 paper (Olatunji et al., 2023, Table 4), Whisper models lose much less accuracy on African
+    accented speech than LibriSpeech-only models: zero-shot test WER (general/clinical/both) is 0.330/0.455/0.391 for
+    whisper-small (244M params) vs 0.641/0.797/0.717 for wav2vec2-large-960h, although wav2vec2-large-960h scores
+    0.062 on LibriSpeech clean vs 0.167 for whisper-small. Clinical speech is harder for every model in that table.
+  - whisper-small is the smallest Whisper size in that table; larger sizes did better (whisper-medium fine-tuned on
+    AfriSpeech: 0.216 test both) but are less likely to fit free compute.
+  - whisper-small model card: 244M params, multilingual, Apache-2.0, built for audio up to 30 s (longer audio needs
+    `chunk_length_s=30`). Sizes tiny 39M and base 74M exist on the same card.
+  - The paper lists an RNN-based model (CRDNN-RNNLM, Ravanelli et al., 2021) but reports no number for it in Table 4,
+    so the literature gives us no RNN figure on AfriSpeech; S1 fills that gap.
+- Gave up:
+  - whisper-medium/large and fine-tuning in M0 (better WER in the paper, too heavy for an unknown free compute budget;
+    fine-tuning stays as C2).
+  - Commercial APIs (Azure, AWS, GCP are in the paper's table): paid, against the free-tiers rule, and patient data
+    would leave the hospital.
+  - A strong RNN: our S1 RNN will be small and trained briefly, so it will likely score badly. We report that honestly
+    as "a small RNN with our budget", not as "RNNs in general".
+- Options considered (cost, risk):
+  - whisper-small (chosen): free. Risk: slow on CPU, 30 s limit per chunk; unverified on our compute.
+  - whisper-tiny/base: free, fast. Risk: lower accuracy; not in the paper's table, so no outside reference.
+  - wav2vec2-base-960h: free, 94.4M params, 16 kHz input. Risk: trained on LibriSpeech only; its larger sibling did
+    poorly on AfriSpeech in the paper.
+- Not verified: compute (CPU/GPU, Colab/Kaggle) is still unknown; no model has been run by us. The paper's numbers are
+  on the official AfriSpeech test set, not our evie-8 subset, so they are literature, never our result.
+  The paper was read via a web fetch that was cut part-way; Table 4 came through whole. Check Table 4 in the PDF before citing.

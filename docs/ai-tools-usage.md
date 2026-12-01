@@ -5,3 +5,4 @@
 | 2026-11-19 | Perfect | Repo skeleton and knowledge/understanding.md | Claude Code | TBD: read every file and ran the self-test |
 | 2026-11-24 | Elise | M0 ADR-2 pilot clip proposal and PR handoff | Codex | Elise confirmed the split, accent, domain, reference transcript, and audio playback in Hugging Face. |
 | 2026-11-24 | Opei | E1 WER code, tests, learnings note, ADR-3 draft | Claude Code | TBD: read every line, re-work the 5 viva answers by hand |
+| 2026-12-01 | Perfect | ADR-1 model choice: read AfriSpeech-200 Table 4 and model cards, drafted ADR-1 and learnings/models.md | Claude Code | TBD: open Table 4 in the PDF and confirm the quoted numbers |
