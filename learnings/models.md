@@ -8,6 +8,21 @@ Owner: Perfect   Backup: Elise
 - Evidence behind it: Table 4 of the AfriSpeech-200 paper (Olatunji et al., 2023) and two model cards.
   No model has been run by us yet.
 
+## Key insight: a benchmark score only holds on data like the benchmark (domain shift)
+The model is not broken; the *score* does not transfer. From AfriSpeech-200 Table 4 (Olatunji et al., 2023):
+
+| Model | LibriSpeech clean WER | AfriSpeech test WER (both domains) |
+|---|---|---|
+| wav2vec2-large-960h | 0.062 | 0.717 |
+| whisper-small | 0.167 | 0.391 |
+
+- wav2vec2-large-960h was trained on read American-English audiobooks (LibriSpeech): best there, worst on African
+  accented speech. whisper-small, trained on far more varied audio, also gets worse but much less.
+- Every model in that table scores worse on clinical than on general speech.
+- For Ayamra: do not choose a model by its published score. Test it on recordings like your doctors' speech
+  (accents + clinical words). That is why M2 measures WER on real AfriSpeech clips.
+- Report use: Q2 (pros/cons of approaches) and Q3 (recommendation). These are paper numbers, not ours.
+
 ## How to check it
 - Open the AfriSpeech-200 paper (arXiv 2310.00274), Table 4, and compare the numbers quoted in ADR-1.
 - Open the whisper-small model card and find the size table and the "up to 30s" sentence.
@@ -21,6 +36,12 @@ Owner: Perfect   Backup: Elise
 - CTC head: a final layer that outputs one symbol per audio moment, then merges repeats and blanks (wav2vec2, our RNN).
 - Domain shift: a model trained on one kind of audio (e.g. US audiobooks) doing worse on another (e.g. African accents).
 - LibriSpeech: a corpus of read English audiobooks, the usual ASR benchmark.
+- RNN (recurrent neural network): reads a sequence one step at a time, carrying a summary (hidden state) forward.
+- Hidden state: the RNN's running memory; updated every step from the new input and the previous state.
+- Vanishing gradient: the training signal shrinks as it is multiplied back through many steps (e.g. 0.8^50 ≈ 0.00001).
+- LSTM: an RNN with a memory cell and gates (learned switches) that keep long-range memory from fading.
+- Bidirectional RNN: two RNNs, one reading forwards and one backwards, so each moment sees past and future context.
+- Blank (CTC): an extra output symbol meaning "no new letter here"; lets CTC write double letters like "ll".
 
 ## Viva practice
 Viva practice: pending
