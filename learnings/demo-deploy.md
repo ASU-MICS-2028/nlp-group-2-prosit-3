@@ -38,7 +38,7 @@ Screenshot with the stub model: `evidence/m3-demo-stub-screenshot.png`.
    A: So the numbers we report are measured on exactly what the demo would do with the same audio.
 
 ## What is NOT tested yet
-- The real model ran once (1 Dec, Colab, whisper-small, one self-recorded clinical note): WER 0.3077 with ADR-3 rules,
+- The real model ran once (1 Dec, Colab, whisper-small, one self-recorded clinical note): WER 0.275 (11/40) with ADR-3 rules,
   blood pressure "130" heard as "30". See evidence/m3-whisper-small-colab-run1.txt. Only ONE clip and ONE speaker,
   so this proves the pipeline works, not how good the model is. The automated tests still use a fake pipeline.
 - Microphone recording was not tried (upload only, in a headless browser).
