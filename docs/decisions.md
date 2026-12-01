@@ -11,11 +11,11 @@ Accepted ADRs are never edited, only superseded by a new one. Status: proposed |
 - Gave up:
 - Options considered (cost, risk):
 
-## Open decisions (filled by the M0 spike)
-- ADR-1: pretrained model(s) feasible on free compute (draft below, proposed by Perfect for the M0 spike)
-- ADR-2: AfriSpeech-200 subset (size, accents, split, seed)
-- ADR-3: how we compute WER (library or our own, text normalisation rules)
-- ADR-4: demo tool
+## M0 decision status
+
+The team accepted the current proposals on 2026-12-01. ADRs remain proposed until the team records
+formal acceptance. The subset choice is a working proposal and must be checked against available rows
+before D1 is marked done.
 
 ### ADR-2: AfriSpeech-200 subset
 - Status: proposed
@@ -24,11 +24,12 @@ Accepted ADRs are never edited, only superseded by a new one. Status: proposed |
 - Why: The audio plays in the viewer, and the reference transcript is visible.
 - Gave up: One clip can check whether the workflow runs. It cannot tell us how well the model performs across clips or accents.
 - Options considered (cost, risk): Try several clips first. That covers more examples but takes longer to run and inspect.
-- Evaluation subset: Size, accents, split, and seed are still open for M0.
-- ADR-4: demo tool (draft below, proposed by Nana for the M0 spike)
+- Evaluation subset: use 20 clinical Setswana clips from `dev`, selected with seed 42. Keep the
+  previously identified pilot clip separate from this evaluation subset. Check that 20 eligible clips
+  are available before finalising the manifest.
 
 ### ADR-3: how we compute WER
-- Status: proposed (needs team agreement at the M0 spike; not accepted)
+- Status: proposed (team agreed to this proposal on 2026-12-01; formal ADR acceptance pending)
 - Date: 2026-11-24
 - Chose: our own WER code (`src/evaluation/wer.py`), word-level edit distance, corpus WER = total (S+D+I) / total N.
   Normalisation, applied the same way to reference and hypothesis: Unicode NFC, lower case, every character that is
@@ -49,7 +50,7 @@ Accepted ADRs are never edited, only superseded by a new one. Status: proposed |
   - Our own code (chosen): free, about 100 lines. Risk: bugs, reduced by hand-worked tests and the jiwer cross-check.
 
 ### ADR-4: demo tool for M3 (audio in, text out)
-- Status: proposed (needs team agreement at the M0 spike; not accepted)
+- Status: proposed (team agreed to this proposal on 2026-12-01; formal ADR acceptance pending)
 - Date: 2026-11-24
 - Chose: Gradio (Python), run locally first; Hugging Face Spaces only if C3 (deployment) is reached.
 - Why:
@@ -75,7 +76,7 @@ Accepted ADRs are never edited, only superseded by a new one. Status: proposed |
   Streamlit audio input docs. Nobody has opened these yet for this ADR.
 
 ### ADR-1: which models we run (M2, S1)
-- Status: proposed (needs team agreement at the M0 spike; not accepted)
+- Status: proposed (team agreed to this proposal on 2026-12-01; formal ADR acceptance pending)
 - Date: 2026-12-01
 - Chose:
   - Main model (M2): `openai/whisper-small`, zero-shot (no training on our data). Fallback if too slow or out of
