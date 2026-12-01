@@ -10,6 +10,11 @@ Owner: Opei   Backup: Nana
 - It runs on a made-up CSV (`tests/fixtures/fake_transcripts.csv`) so it does not wait for D1 (data) or M2 (model).
 - Text rules (normalisation) are a proposal in ADR-3 in `docs/decisions.md`; the team still has to accept them.
 
+- **C1/S1 report (`src/evaluation/report.py`):** takes one transcripts CSV per model and writes a Markdown report:
+  main WER table, WER by accent and by domain (one column per model), clip-by-clip wins for two models, and the
+  hardest clips with reference vs hypothesis. It refuses to compare runs that do not cover exactly the same clips with
+  the same references, and flags any group with fewer than 5 clips. Checked on the M2 pilot CSV: same 0.600 as Perfect's log.
+
 ## How to check it
 ```
 pip install pytest            # jiwer is optional: pip install jiwer to run the cross-check
@@ -39,6 +44,11 @@ Tiny table, reference `has fever`, hypothesis `had a fever`:
 
 Bottom-right is 2 edits: `has`→`had` (S) and `a` (I). WER = 2 / 2 = 1.0.
 
+Report on real runs (after S1):
+```
+python -m evaluation.report --run whisper-small=evidence/s1-whisper-small.csv --run rnn-ctc=evidence/s1-rnn-ctc.csv --out evidence/s1-c1-report.md
+```
+
 ## Glossary (every technical term in one line)
 - WER: (substitutions + deletions + insertions) / reference words; lower is better; can be above 1.
 - Reference: the human (correct) transcript. Hypothesis: what the model wrote.
@@ -50,6 +60,8 @@ Bottom-right is 2 edits: `has`→`had` (S) and `a` (I). WER = 2 / 2 = 1.0.
 - Normalisation: cleaning both texts the same way (case, punctuation) so we only count real word errors.
 - Corpus WER (micro-average): total errors / total reference words over all clips.
 - Mean per-clip WER (macro-average): average of each clip's WER; we do NOT report this as the main number.
+- Group WER: corpus WER over only the clips of one accent or one domain.
+- Paired comparison: both models scored on the same clips, so differences come from the model, not the data.
 
 ## Viva questions (5, with answers written by the owner)
 (Draft answers below so the shape is clear. Kobina: rewrite each in your own words before the viva.)

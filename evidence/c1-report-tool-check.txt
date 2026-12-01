@@ -1,0 +1,61 @@
+# C1 evidence: report tool checked on the M2 pilot CSV (1 clip; NOT a result)
+
+$ python -m evaluation.report --run whisper-small=evidence/m2-pilot-2-whisper-small.csv --top 1
+# WER report (S1 comparison, C1 breakdown)
+
+Runs: whisper-small=evidence/m2-pilot-2-whisper-small.csv. Same 1 clips in every run (checked).
+WER from src/evaluation/wer.py with ADR-3 normalisation (numbers are NOT converted: '42' vs 'forty two' counts).
+Corpus WER = all errors / all reference words in that group. Failed clips count as empty transcripts.
+
+## 1. Main results
+
+| model | clips | failed | N (words) | S | D | I | WER |
+|---|---|---|---|---|---|---|---|
+| whisper-small | 1 | 0 | 5 | 1 | 0 | 2 | 0.6000 |
+
+## 2. WER by accent
+
+| accent | clips | N (words) | WER whisper-small | note |
+|---|---|---|---|---|
+| setswana | 1 | 5 | 0.6000 | fewer than 5 clips: do not compare |
+
+## 3. WER by domain
+
+| domain | clips | N (words) | WER whisper-small | note |
+|---|---|---|---|---|
+| clinical | 1 | 5 | 0.6000 | fewer than 5 clips: do not compare |
+
+## 4. Clip by clip
+
+(only shown when exactly two models are compared)
+
+## 5. Hardest clips (top 1 per model)
+
+**whisper-small**
+
+| id | accent | domain | WER | reference | hypothesis |
+|---|---|---|---|---|---|
+| e80c5101-4c8e-490b-bf7d-04bc453063c0/8cfc67a8f4f2af62f713e3641ee103ff | setswana | clinical | 0.60 | rickets in growing children 2. | Rickets in growing children too, full stop. |
+
+Same WER (0.600, N=5, S=1, I=2) as experiments/log.md row m2-pilot-2, so the report agrees with Perfect's run.
+
+$ pytest -v tests/test_report.py
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0
+rootdir: <repo root>
+configfile: pyproject.toml
+collecting ... collected 11 items
+
+tests/test_report.py::test_main_table PASSED                             [  9%]
+tests/test_report.py::test_by_accent_and_domain_with_small_group_flag PASSED [ 18%]
+tests/test_report.py::test_head_to_head PASSED                           [ 27%]
+tests/test_report.py::test_hardest_clips_listed_first PASSED             [ 36%]
+tests/test_report.py::test_different_clips_are_refused PASSED            [ 45%]
+tests/test_report.py::test_different_reference_is_refused PASSED         [ 54%]
+tests/test_report.py::test_duplicate_ids_and_labels_are_refused PASSED   [ 63%]
+tests/test_report.py::test_bad_run_spec PASSED                           [ 72%]
+tests/test_report.py::test_one_model_and_status_column PASSED            [ 81%]
+tests/test_report.py::test_cli_writes_file PASSED                        [ 90%]
+tests/test_report.py::test_cli_refuses_unfair_comparison_with_a_message PASSED [100%]
+
+============================== 11 passed in 0.07s ==============================
