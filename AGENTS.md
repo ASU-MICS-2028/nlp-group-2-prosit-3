@@ -46,3 +46,7 @@ After the work is finished and BEFORE any push, ask once:
 
 ## Session end
 What changed · how to check · what I could not test · teaching block · paste-ready PR description · short teammate message.
+Also add an entry to docs/journey.md (every teammate's AI, every session with real progress):
+- Heading: `### YYYY-MM-DD · <Name> (<Role>) · <short title>`, roles as in PLAN.md (Data, Models, Evaluation, Demo).
+- A few sentences in plain human words: what we did, what went wrong, what we did about it, what we learned.
+- Append at the bottom only; never rewrite someone else's entry. No status tables or numbers without their evidence file.
