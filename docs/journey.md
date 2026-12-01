@@ -88,3 +88,16 @@ own copy of the Whisper code and used his adapter, so the demo, M2 and the RNN c
 settings. We re-ran the clip with the team's pinned library versions: exactly the same transcript and WER. And once
 the model was downloaded, transcribing on the laptop CPU took only 14 seconds. It's one clip, so it proves the
 pipeline works, not how good the model is.
+
+### 2026-12-01 · Perfect (Models, covering Data for Elise) · Building the 20-clip test set, and finding cracks in the "answers"
+My next task (the RNN vs Whisper comparison) was waiting on Elise's 20-clip test set, so I stepped in and left her a
+note to review it. We reused the trick from M2: read only the text of the dataset, pick clips, then download just the
+small pieces holding those clips. There were 146 clinical Setswana clips to choose from; we took 20 with a fixed seed
+(42) so anyone gets the same 20. It took 3 minutes and 7 MB.
+
+Then we looked closer, and two things worried us. All 20 clips come from only 4 people, so our results will describe
+4 speakers, not "Setswana speakers". And the "correct answer" transcripts themselves have mistakes: words glued
+together like "Ifneeded" and "andinfiltrates", and one that is just junk ("Com pdf products 1302946g."). That means a
+model that hears perfectly can still be marked wrong, for every model we test. It also may explain the strange "2."
+in our pilot clip. We didn't quietly fix the answers; we wrote it down and passed the decision to Opei, who owns how we
+score.
