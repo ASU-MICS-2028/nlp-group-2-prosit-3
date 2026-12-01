@@ -38,8 +38,9 @@ Screenshot with the stub model: `evidence/m3-demo-stub-screenshot.png`.
    A: So the numbers we report are measured on exactly what the demo would do with the same audio.
 
 ## What is NOT tested yet
-- The real Whisper model has NOT been run here: this cloud machine cannot reach huggingface.co to download it. The
-  adapter is tested with a fake pipeline only. Someone must run the demo once with `openai/whisper-small` and save a screenshot.
+- The real model ran once (1 Dec, Colab, whisper-small, one self-recorded clinical note): WER 0.3077 with ADR-3 rules,
+  blood pressure "130" heard as "30". See evidence/m3-whisper-small-colab-run1.txt. Only ONE clip and ONE speaker,
+  so this proves the pipeline works, not how good the model is. The automated tests still use a fake pipeline.
 - Microphone recording was not tried (upload only, in a headless browser).
 - Speed on CPU and memory use of whisper-small are unknown (ADR-1 "not verified").
 - No deployment (C3).

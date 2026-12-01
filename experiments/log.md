@@ -2,3 +2,4 @@
 
 | id | model | data subset | settings | seed | hardware | minutes | WER | notes | who ran it | raw output file |
 |---|---|---|---|---|---|---|---|---|---|---|
+| m3-colab-1 | openai/whisper-small, zero-shot | 1 self-recorded clip (Kobina reading a made-up clinical note; NOT AfriSpeech) | Gradio demo, English, chunk 30 s, 44.1 kHz -> 16 kHz | n/a (no sampling) | Google Colab GPU (type not recorded) | not recorded | 0.3077 (12/39, ADR-3); 0.1944 if numbers written as digits | smoke test, not a benchmark; BP 130 -> 30 and "three days" -> "few days" | Opei | evidence/m3-whisper-small-colab-run1.txt |
