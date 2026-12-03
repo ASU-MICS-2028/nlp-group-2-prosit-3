@@ -1,0 +1,6 @@
+# Diagnostic (not headline), 2026-12-01 19:01 UTC
+# command: PYTHONPATH=src .venv/bin/python experiments/s1_sensitivity.py evidence/s1-whisper-small-d1.csv
+file: evidence/s1-whisper-small-d1.csv  clips: 20  spoken punctuation words in hypotheses: 6
+headline (ADR-3, as scored):                 WER 0.3065 (99/323)
+diagnostic A (drop spoken full stop/comma):  WER 0.2755 (89/323)
+diagnostic B (A + un-glue 14 reference artefacts): WER 0.2090 (70/335)

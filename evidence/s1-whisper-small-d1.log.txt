@@ -1,0 +1,9 @@
+# S1 step 1: whisper-small zero-shot on the D1 manifest (20 clinical Setswana dev clips, seed 42), 2026-12-01 18:58 UTC, branch s1-whisper-d1
+# hardware: Apple M4, CPU only; transformers 5.22.2, torch 2.15.0
+# command: PYTHONPATH=src .venv/bin/python -m evaluation.run_eval data/d1/manifest.csv --model openai/whisper-small --out evidence/s1-whisper-small-d1
+model: openai/whisper-small   manifest: data/d1/manifest.csv   seconds: 43.9
+python 3.12.13 on macOS-27.0-arm64-arm-64bit (arm)
+clips: 20   failed input/model checks: 0
+group | N | S | D | I | WER
+---|---|---|---|---|---
+ALL | 323 | 46 | 1 | 52 | 0.3065
