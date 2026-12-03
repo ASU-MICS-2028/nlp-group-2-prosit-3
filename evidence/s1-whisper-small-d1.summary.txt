@@ -1,0 +1,7 @@
+model: openai/whisper-small   manifest: data/d1/manifest.csv   seconds: 43.9
+python 3.12.13 on macOS-27.0-arm64-arm-64bit (arm)
+clips: 20   failed input/model checks: 0
+
+group | N | S | D | I | WER
+---|---|---|---|---|---
+ALL | 323 | 46 | 1 | 52 | 0.3065

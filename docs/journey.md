@@ -88,3 +88,11 @@ own copy of the Whisper code and used his adapter, so the demo, M2 and the RNN c
 settings. We re-ran the clip with the team's pinned library versions: exactly the same transcript and WER. And once
 the model was downloaded, transcribing on the laptop CPU took only 14 seconds. It's one clip, so it proves the
 pipeline works, not how good the model is.
+
+### 2026-12-01 · Perfect (Models) · Whisper on 20 real clips: 31%, but a third of that isn't hearing
+We ran Whisper-small on the 20 test clips: 44 seconds on the laptop, nothing crashed, WER 0.31. Then we read every
+clip side by side with its reference, and the number started telling a story. Some "errors" were the speaker saying
+"comma" and "full stop" out loud. Some were the reference being broken ("Ifneeded"), while Whisper wrote the right
+"If needed". Taking those out, the hearing error is closer to 21%. But the real mistakes are the scary kind for a
+hospital: "suppository" heard as "supervisory", "metastases" as "matters". We kept 0.31 as the official number and
+saved the 21% as a labelled diagnostic, because changing the scoring rules is the team's decision (ADR-3), not ours.

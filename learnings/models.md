@@ -37,6 +37,17 @@ The model is not broken; the *score* does not transfer. From AfriSpeech-200 Tabl
   network took 102 s; the first run also downloaded the 927 MB model.
 - Limits: one 4-second clip = workflow check, not performance.
 
+## S1 step 1: whisper-small on the 20 D1 clips (run s1-whisper-d1, 2026-12-01)
+- Command: `PYTHONPATH=src .venv/bin/python -m evaluation.run_eval data/d1/manifest.csv --model openai/whisper-small --out evidence/s1-whisper-small-d1`
+- Headline: **WER 0.3065** (99 errors / 323 words), 0 clips failed, 44 s on an Apple M4 CPU.
+- Three kinds of error, seen clip by clip:
+  1. Spoken punctuation written as words ("comma", "Full stop."); the worst clip (WER 1.04) is full of "comma".
+  2. Reference artefacts: the model writes "If needed", the reference says "Ifneeded" (scored as 2 errors).
+  3. Real clinical errors: suppository → supervisory, loop diuretic → lube diuretic, metastases → matters.
+- Diagnostic only (experiments/s1_sensitivity.py): 0.2755 without the 6 spoken punctuation words; 0.2090 if we also
+  un-glue 14 reference artefacts. About a third of the errors are not hearing errors. Headline stays 0.3065 until ADR-3.
+- Context, not comparison: the AfriSpeech paper reports 0.372 for whisper-small on clinical dev (different subset).
+
 ## How to check it
 - Open the AfriSpeech-200 paper (arXiv 2310.00274), Table 4, and compare the numbers quoted in ADR-1.
 - Open the whisper-small model card and find the size table and the "up to 30s" sentence.
