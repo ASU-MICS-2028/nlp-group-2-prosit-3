@@ -11,3 +11,4 @@
 | 2026-12-01 | Nana | R1 report section skeletons + integrator check of Q1 (02-q1-rnns.md) | Claude Code | TBD: re-read each Q1 issue against the draft; re-run the worked example by hand |
 | 2026-12-01 | Nana | R1 viva practice: 5 questions with answers in learnings/report-integration.md | Claude Code | TBD: read each answer against the files it cites, then add 'checked by' |
 | 2026-12-01 | Perfect | M2: found pilot clip via parquet text columns, wrote src/models/transcribe.py + tests, ran whisper-small twice, logged m2-pilot-1/-2, journey file | Claude Code | TBD: read transcribe.py, re-check WER 3/5 by hand from the evidence file |
+| 2026-12-01 | Perfect (covering Elise) | D1: wrote src/manifest/make_manifest.py + tests, built 20-clip manifest, checked speakers and transcript artefacts | Claude Code | TBD: Elise reviews selection rule and artefact list |
