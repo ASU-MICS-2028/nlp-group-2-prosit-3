@@ -30,7 +30,7 @@ Rotation rule: everyone runs the whole pipeline once on 10 clips and writes one 
 |---|---|---|---|---|---|
 | M0 | Decision spike (2 h max): model, subset, WER method, demo tool | all | none | 4 ADRs in docs/decisions.md | doing |
 | M1 | Report answers Q1-Q3 with citations | Q1 Perfect, Q2 Opei, Q3 Elise | none (write skeleton day 1) | outline slots filled, every claim cited | doing (Q1 AI draft: report/sections/02-q1-rnns.md) |
-| D1 | Subset loader + manifest script (no audio committed) | Elise | M0 | script reproduces the subset from a seed | todo |
+| D1 | Subset loader + manifest script (no audio committed) | Perfect (covering for Elise, 1 Dec; Elise reviews) | M0 | script reproduces the subset from a seed | done pending Elise's review (src/manifest/make_manifest.py; 146 eligible, 20 chosen with seed 42, 4 speakers; reference artefacts found, see learnings/data.md; evidence/d1-manifest-build.txt) |
 | E1 | WER function + pytest, works on a fake CSV | Opei | none | tests pass on the worked example in knowledge/understanding.md | done (branch e1-wer; evidence/e1-wer-pytest.txt) |
 | M2 | One real AfriSpeech clip transcribed, WER measured | Perfect | M0, D1 (fallback: any public sample clip) | row in experiments/log.md + file in evidence/ | done (m2-pilot-1/-2: WER 0.600 on 1 pilot clip; workflow check only) |
 | M3 | Small demo (audio in, text out) | Opei (for Nana) | M2 (fallback: stub model) | demo runs; bad-audio and empty-transcript cases handled | doing (input checks + stub merged in #2; Gradio page + Whisper adapter in #9; whisper-small ran end to end in Colab on 1 self-recorded clip, evidence/m3-whisper-small-colab-run1.txt) |
@@ -42,7 +42,7 @@ Rotation rule: everyone runs the whole pipeline once on 10 clips and writes one 
 | ID | Task | Owner | Blocked-by | Done-when | Status |
 |---|---|---|---|---|---|
 | C2 | Fine-tuning | Perfect | S1 | measured WER change | todo |
-| C1 | Per-accent and clinical vs general analysis | Opei | S1 | table in report + evidence | todo |
+| C1 | Per-accent and clinical vs general analysis | Opei | S1 | table in report + evidence | doing (report tool `evaluation.report` ready; checked on the M2 pilot CSV; waits on S1 runs over the D1 subset) |
 
 ## Could (cut from the bottom first)
 | ID | Task | Owner | Blocked-by | Done-when | Status |

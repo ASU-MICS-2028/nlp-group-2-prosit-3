@@ -96,3 +96,15 @@ clip side by side with its reference, and the number started telling a story. So
 "If needed". Taking those out, the hearing error is closer to 21%. But the real mistakes are the scary kind for a
 hospital: "suppository" heard as "supervisory", "metastases" as "matters". We kept 0.31 as the official number and
 saved the 21% as a labelled diagnostic, because changing the scoring rules is the team's decision (ADR-3), not ours.
+### 2026-12-01 · Perfect (Models, covering Data for Elise) · Building the 20-clip test set, and finding cracks in the "answers"
+My next task (the RNN vs Whisper comparison) was waiting on Elise's 20-clip test set, so I stepped in and left her a
+note to review it. We reused the trick from M2: read only the text of the dataset, pick clips, then download just the
+small pieces holding those clips. There were 146 clinical Setswana clips to choose from; we took 20 with a fixed seed
+(42) so anyone gets the same 20. It took 3 minutes and 7 MB.
+
+Then we looked closer, and two things worried us. All 20 clips come from only 4 people, so our results will describe
+4 speakers, not "Setswana speakers". And the "correct answer" transcripts themselves have mistakes: words glued
+together like "Ifneeded" and "andinfiltrates", and one that is just junk ("Com pdf products 1302946g."). That means a
+model that hears perfectly can still be marked wrong, for every model we test. It also may explain the strange "2."
+in our pilot clip. We didn't quietly fix the answers; we wrote it down and passed the decision to Opei, who owns how we
+score.

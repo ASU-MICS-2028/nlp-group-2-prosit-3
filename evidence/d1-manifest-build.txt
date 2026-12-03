@@ -1,0 +1,31 @@
+free before: 7.5Gi
+# D1 build, 2026-12-01 18:12 UTC, branch d1-manifest
+# command: PYTHONPATH=src .venv/bin/python -m manifest.make_manifest --out data/d1
+dev: 3227 clips; setswana + clinical (pilot excluded): 146
+chosen 20 with seed 42; longest 26.0 s
+  data/dev-00000-of-00006.parquet row group 0: saved 9 clip(s)
+  data/dev-00000-of-00006.parquet row group 1: saved 11 clip(s)
+wrote data/d1/manifest.csv
+elapsed: 170 s
+free after: 7.5Gi
+
+# Checks on the 20 chosen clips (2026-12-01, read from manifest + speaker_id column)
+speakers among the 20: 4 | clips per speaker: [9, 5, 3, 3]
+references with words glued together (text-extraction artefacts), at least 8 of 20:
+  Ifneeded, ondisposable, ascarotid, thyroid,parathyroids, andinfiltrates, antagonistshave, probeswith,
+  massoccurring, tuberculosiselsewhere, andrefractory, cervixand, oncut, loopdiuretic, thiazide2
+junk reference: "Com pdf products 1302946g."
+References were NOT edited. Text-only copy of the manifest (no audio): evidence/d1-manifest.csv
+
+# Speaker metadata for the 20 clips (dataset columns speaker_id, accent, country, age_group, gender), 2026-12-01
+speaker f2d08d2e... setswana ZA 26-40 Male: 2 clips
+speaker c032b00b... setswana ZA 26-40 Female: 3 clips
+speaker a1b8d7c3... setswana BW 41-55 Female: 9 clips
+speaker 12aad27a... setswana BW 19-25 Female: 3 clips
+speaker f2d08d2e... setswana ZA 26-40 Female: 3 clips   <- same speaker_id as the first row, different gender label
+=> 4 speaker ids, labelled South Africa (ZA) and Botswana (BW); metadata is inconsistent for one speaker.
+
+# Listening notes (Perfect, 2026-12-01, by ear, one listener, not verified)
+- "full stop" is said out loud in the clips (as in the M2 pilot clip): references write ".", models will write "full stop".
+- The voices sounded South African to the listener, consistent with the dataset labels (Setswana, ZA/BW).
+  Accent labels are dataset metadata; our perception is anecdotal and is not used in any result.
