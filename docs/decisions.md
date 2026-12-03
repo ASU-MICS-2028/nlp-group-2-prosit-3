@@ -110,3 +110,42 @@ before D1 is marked done.
 - Not verified: compute (CPU/GPU, Colab/Kaggle) is still unknown; no model has been run by us. The paper's numbers are
   on the official AfriSpeech test set, not our evie-8 subset, so they are literature, never our result.
   The paper was read via a web fetch that was cut part-way; Table 4 came through whole. Check Table 4 in the PDF before citing.
+
+### ADR-5: what our small RNN/CTC trains on, and where (S1 step 2)
+- Status: proposed (Perfect, 2026-12-02; Opei and Elise to confirm on the PR). Colab free tier and 2,000 clips were
+  agreed by Perfect on 2026-12-02; the rest of the team has not yet seen this text.
+- Date: 2026-12-02
+- Chose:
+  - Model: bidirectional LSTM + CTC head, about 5M parameters, input 80-dim log-mel features at 16 kHz, output =
+    characters + blank. This is the consultant's approach in miniature (ADR-1 contrast model).
+  - Training data: 2,000 clips from the `train` split of `evie-8/afrispeech-200` (about 5-6 hours; exact hours to
+    be measured and logged), picked with a fixed seed, read with the same Parquet row-group method as D1 so the full
+    split is never downloaded. Same filter as the test set (clinical, Setswana) is NOT assumed: see "Open" below.
+  - Test data: the same 20 D1 clips (`dev`), same `evaluation.run_eval`, same ADR-3 scoring as the whisper-small row.
+    No clip, and no speaker we can detect, appears in both training and test (checked by `audio_id` and `speaker_id`).
+  - Compute: free Colab GPU, checkpoint saved every epoch (notebook can disconnect). Checkpoints are never committed.
+  - Seed 42 for clip choice and training; every run gets a row in `experiments/log.md` with hardware and minutes.
+- Why:
+  - Same test clips, split and metric as whisper-small is what makes the comparison fair (AGENTS.md rule).
+  - `train` and `dev` are separate splits, so training on `train` cannot leak the test clips.
+  - Full train split (57,819 clips) does not fit our time or free compute; the laptop disk is 98% full and CPU
+    training would take hours.
+- Gave up:
+  - A strong RNN. We expect a from-scratch RNN on about 5 hours to score badly (we guess WER above 0.9; this is a
+    guess, not a result). We report that as "a small RNN with our budget", never as "RNNs in general". The guess is
+    checked only by the run itself.
+  - Pretrained RNN encoders and language models: not "our own", and more setup.
+  - Fine-tuning Whisper in this step: stays C2.
+- Options considered (cost, risk):
+  - 2,000 clips on Colab (chosen): free, about an hour per run. Risk: Colab disconnect or GPU quota; model may
+    learn almost nothing.
+  - 500 clips: faster. Risk: too little to learn letters at all; result says nothing.
+  - Laptop CPU: no disconnects. Risk: hours per epoch, disk almost full.
+  - Full train split: best RNN. Risk: not possible on free tier in our time.
+- Open (team to decide on the PR):
+  - Train on all accents/domains, or only clinical Setswana? All accents gives more data per hour of effort but a
+    mismatch with the test accent; clinical Setswana only may be too few clips. Default if nobody objects: all
+    accents, 2,000 clips, and report the per-accent result with `evaluation.report`.
+  - Which of us runs the Colab notebook (Perfect writes the training code; Opei has used Colab before).
+- Not verified: the number of training hours (clip durations are not yet measured), whether the `train` split holds
+  Setswana speakers who also appear in `dev` (to be checked with `speaker_id` before training), and Colab GPU quota.
