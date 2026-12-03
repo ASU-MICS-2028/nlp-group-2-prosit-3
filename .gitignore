@@ -3,7 +3,8 @@
 *.key
 
 # data and audio
-data/
+# only the root data/ folder (downloads); src/data/ is our code and must be tracked
+/data/
 *.wav
 *.flac
 *.mp3

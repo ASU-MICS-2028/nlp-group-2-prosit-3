@@ -1,0 +1,41 @@
+D1 evidence: AfriSpeech-200 evaluation subset (ADR-2), 2026-12-03
+Run by: Elise (export + selection); re-check by Claude Code on the same metadata CSV.
+Dataset: evie-8/afrispeech-200 (agreed in class, knowledge/brief.md), split dev. No audio downloaded or committed.
+Packages in .venv: huggingface_hub 2.5.0, pyarrow 26.0.1 (not yet pinned in requirements files).
+Hardware: MacBook (Elise), CPU only. Export time: not recorded.
+
+1) Export metadata (text columns only) -> data/dev-metadata.csv (git-ignored)
+   PYTHONPATH=src .venv/bin/python -m data.export_metadata --split dev --out data/dev-metadata.csv
+   Rows per file (counted from the CSV):
+     data/dev-00000-of-00006.parquet 538
+     data/dev-00001-of-00006.parquet 538
+     data/dev-00002-of-00006.parquet 538
+     data/dev-00003-of-00006.parquet 538
+     data/dev-00004-of-00006.parquet 538
+     data/dev-00005-of-00006.parquet 537
+     total 3227 rows; 45 distinct accent values; domain clinical 1820, general 1407
+
+2) Select the subset
+   PYTHONPATH=src .venv/bin/python -m data.select_subset data/dev-metadata.csv evidence/d1-manifest-seed42.csv
+   Output:
+     Read 3227 rows; 146 eligible (setswana, clinical, not pilot, non-empty transcript)
+     Wrote 20 rows (seed 42) to evidence/d1-manifest-seed42.csv
+   Setswana in dev: clinical 147, general 68. 147 - 1 pilot clip = 146 eligible.
+   All 147 Setswana-clinical clips are in data/dev-00000-of-00006.parquet (the dataset groups clips by accent),
+   so all 20 selected clips come from that file. This is a property of the data, not of the code.
+
+3) Reproducibility check
+   Re-ran step 2 into a scratch file; SHA-256 of both files is identical:
+     8126af22619214674bc8a29d09a4549be88d79fb02a80f998995f23f1055aa29  evidence/d1-manifest-seed42.csv
+   Pilot clip (e80c5101-.../8cfc67a8...) is not in the manifest.
+   Manifest audio: 20 clips, 239.0 s total, shortest 4.3 s, longest 26.0 s (all under Whisper's 30 s window).
+
+4) Tests
+   python3 -m pytest -q tests/test_select_subset.py tests/test_export_metadata.py
+   8 passed (fake rows + a tiny local parquet file; no network)
+
+Not tested: re-running the export from the Hub a second time (only the selection step was repeated);
+whether the dataset on the Hub changes later (the manifest pins audio_ids, so a change would show up as
+a "not found" error in models.transcribe, not as a silent different subset).
+Limit: 20 clips, one accent, one domain. Enough for a fair same-clips comparison (S1), not for claims
+about African accents in general.
