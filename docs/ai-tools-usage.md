@@ -8,6 +8,7 @@
 | 2026-12-01 | Perfect | ADR-1 model choice: read AfriSpeech-200 Table 4 and model cards, drafted ADR-1 and learnings/models.md | Claude Code | TBD: open Table 4 in the PDF and confirm the quoted numbers |
 | 2026-12-01 | Perfect | Q1 section draft (RNNs, LSTM, CTC) + 5 sources confirmed from abstracts | Claude Code | TBD: read each abstract, rewrite draft in own words; worked example re-computed in Python |
 | 2026-12-01 | Opei | M3 Gradio page, Whisper adapter, eval runner (covering Nana) | Claude Code | TBD: run the demo with whisper-small on the laptop and read every line |
+| 2026-12-01 | Opei | C1/S1 WER report tool (evaluation.report), tests, notes | Claude Code | TBD: run it on the S1 CSVs and check one group WER by hand |
 | 2026-12-01 | Nana | R1 report section skeletons + integrator check of Q1 (02-q1-rnns.md) | Claude Code | TBD: re-read each Q1 issue against the draft; re-run the worked example by hand |
 | 2026-12-01 | Nana | R1 viva practice: 5 questions with answers in learnings/report-integration.md | Claude Code | TBD: read each answer against the files it cites, then add 'checked by' |
 | 2026-12-01 | Perfect | M2: found pilot clip via parquet text columns, wrote src/models/transcribe.py + tests, ran whisper-small twice, logged m2-pilot-1/-2, journey file | Claude Code | TBD: read transcribe.py, re-check WER 3/5 by hand from the evidence file |
