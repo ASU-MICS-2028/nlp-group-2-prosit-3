@@ -149,3 +149,9 @@ before D1 is marked done.
   - Which of us runs the Colab notebook (Perfect writes the training code; Opei has used Colab before).
 - Not verified: the number of training hours (clip durations are not yet measured), whether the `train` split holds
   Setswana speakers who also appear in `dev` (to be checked with `speaker_id` before training), and Colab GPU quota.
+- Implementation notes (2026-12-04, while writing the code; still proposed):
+  - Training clips are taken from randomly ordered parquet row groups (seed 42, at most 100 per group) instead of
+    2,000 clips scattered over the whole split, which would mean downloading most of it. This is less random.
+  - Excluded from training: test `audio_id`s and test transcripts (evidence/adr5-train-check.txt found 1 test id in
+    `train`, 0 of the 4 test speakers). Clips under 1 s or over 20 s are skipped.
+  - 100 of the 2,000 clips are held out from training to watch progress. Defaults: 30 epochs, batch 16, lr 3e-4.

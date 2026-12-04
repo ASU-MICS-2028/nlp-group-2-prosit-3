@@ -62,7 +62,7 @@ def make_whisper_transcriber(
 
 
 def make_transcriber(name: str | None = None) -> Transcriber:
-    """Pick a model by name: "stub" (no download) or a Hugging Face model id.
+    """Pick a model by name: "stub" (no download), "rnn:<checkpoint>" (ours) or a Hugging Face model id.
 
     With no name, reads the DEMO_MODEL environment variable, default "stub" so the demo always starts.
     """
@@ -71,4 +71,8 @@ def make_transcriber(name: str | None = None) -> Transcriber:
         from demo.stub_model import stub_transcribe
 
         return stub_transcribe
+    if name.startswith("rnn:"):  # our own S1 model: "rnn:<path to checkpoint>"
+        from models.rnn_ctc import make_rnn_transcriber
+
+        return make_rnn_transcriber(name[len("rnn:"):])
     return make_whisper_transcriber(name)

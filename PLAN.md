@@ -36,7 +36,7 @@ Rotation rule: everyone runs the whole pipeline once on 10 clips and writes one 
 | M3 | Small demo (audio in, text out) | Opei (for Nana) | M2 (fallback: stub model) | demo runs; bad-audio and empty-transcript cases handled | doing (input checks + stub merged in #2; Gradio page + Whisper adapter in #9; whisper-small ran end to end in Colab on 1 self-recorded clip, evidence/m3-whisper-small-colab-run1.txt) |
 | R1 | Report assembly: section skeletons, integrator checks (every claim vs evidence), intro + conclusion | Nana (Elise checks Nana's sections) | none | every section file exists; every section has a row in report/integrator-checks.md with all issues fixed | doing (skeletons in report/sections/; Q1 checked 2026-12-01: 9 issues sent to Perfect; M2/D1/S1 results evidence checked 2026-12-04: WERs reproduced, 11 issues in report/integrator-checks.md; D1 review PR #17 approved) |
 | M4 | Q4 section: can we build it | Opei (for Nana) | M2, M3 | written with evidence links | todo |
-| S1 | Small RNN/CTC baseline vs pretrained transformer, SAME subset, split, metric | Perfect + Opei | D1, M2, E1 | both rows in experiments/log.md, hardware and seed noted | doing (whisper-small row done: s1-whisper-d1, WER 0.3065 on 20 clips; RNN row TBD, needs a training-subset decision) |
+| S1 | Small RNN/CTC baseline vs pretrained transformer, SAME subset, split, metric | Perfect + Opei | D1, M2, E1 | both rows in experiments/log.md, hardware and seed noted | doing (whisper-small row done: s1-whisper-d1, WER 0.3065 on 20 clips; RNN code ready (ADR-5), laptop smoke test passed: evidence/s1-rnn-smoke.txt; RNN row TBD until the Colab run) |
 
 ## Should
 | ID | Task | Owner | Blocked-by | Done-when | Status |
