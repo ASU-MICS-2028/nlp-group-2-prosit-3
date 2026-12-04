@@ -15,13 +15,13 @@ is correct. Not checked: the papers themselves (we had only the abstracts, same 
 | # | Line | Issue | Severity | Fixed? |
 |---|---|---|---|---|
 | 1 | 3-5, 82-91 | All 5 sources confirmed from abstracts only (knowledge/reading-list.md: full text not read); owner checklist unticked; checked by nobody | blocks final | no |
-| 2 | 69-70 | "Our own small LSTM + CTC model (task S1) follows exactly the pipeline": S1 does not exist yet. Say "will follow", or update after S1 | honesty | no |
-| 3 | 73-74 | "RNN must process frames one after another, so training cannot be spread...": no citation, and it is the key Q2 argument. Candidate: Vaswani et al. 2017, Attention Is All You Need (check it exists, then read the intro) | missing citation | no |
-| 4 | 75-76 | "accented, clinical, labelled speech is scarce": no citation. Candidate: Olatunji et al. 2023 (AfriSpeech-200), already on the reading list | missing citation | no |
-| 5 | 43 | "keeps the error signal from vanishing or exploding": check the LSTM abstract supports "exploding"; else drop it | check claim | no |
-| 6 | 52-53 | Bidirectional LSTMs uncited. Graves et al. 2013 (already cited) used them; original candidate Schuster and Paliwal 1997 (check it exists) | minor | no |
+| 2 | 69-70 | "Our own small LSTM + CTC model (task S1) follows exactly the pipeline": S1 does not exist yet. Say "will follow", or update after S1 | honesty | yes (fixed: "will follow", 2026-12-02) |
+| 3 | 73-74 | "RNN must process frames one after another, so training cannot be spread...": no citation, and it is the key Q2 argument. Candidate: Vaswani et al. 2017, Attention Is All You Need (check it exists, then read the intro) | missing citation | yes (fixed: Vaswani 2017 cited, 2026-12-02) |
+| 4 | 75-76 | "accented, clinical, labelled speech is scarce": no citation. Candidate: Olatunji et al. 2023 (AfriSpeech-200), already on the reading list | missing citation | yes (fixed: Olatunji 2023 cited, 2026-12-02) |
+| 5 | 43 | "keeps the error signal from vanishing or exploding": check the LSTM abstract supports "exploding"; else drop it | check claim | yes (fixed: "exploding" dropped, 2026-12-02) |
+| 6 | 52-53 | Bidirectional LSTMs uncited. Graves et al. 2013 (already cited) used them; original candidate Schuster and Paliwal 1997 (check it exists) | minor | yes (fixed: Graves 2013 cited, 2026-12-02) |
 | 7 | 50-51 | Spectrogram features uncited; likely fine as common knowledge | minor | no |
-| 8 | 36 | Vanishing gradient: the factor is really W_h times the tanh slope, not only 0.8. Fine for readers; owner must explain it in the viva | viva risk | no |
+| 8 | 36 | Vanishing gradient: the factor is really W_h times the tanh slope, not only 0.8. Fine for readers; owner must explain it in the viva | viva risk | yes (fixed: sentence added, 2026-12-02) |
 | 9 | whole | About 940 words + equation + table; fit to 1.25 pages unverified until the ACL template exists | check when built | no |
 
 Verdict: not ready for the final report until 1-4 are fixed. No factual error found within what the abstracts show.

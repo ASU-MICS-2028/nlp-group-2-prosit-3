@@ -35,13 +35,13 @@ The network still "remembers" the sound at step 3, but the memory fades at every
 That fading is the central weakness of plain RNNs. When the network is trained, the error signal has to travel
 backwards through every step, and it gets multiplied by a similar factor each time. If that factor is below 1, the
 signal shrinks towards zero (a **vanishing gradient**). For example, $0.8^{50} \approx 0.00001$, so after 50 steps
-almost nothing is left to learn from. Bengio, Simard and Frasconi (1994) showed that gradient-based learning gets
+almost nothing is left to learn from. (More exactly, the factor at each step is $W_h$ times the slope of tanh, and
+that slope is at most 1, so 0.8 is the best case in our example.) Bengio, Simard and Frasconi (1994) showed that gradient-based learning gets
 harder as the dependencies to be learned get longer.
 
 The **Long Short-Term Memory (LSTM)** network (Hochreiter and Schmidhuber, 1997) adds a separate memory cell and
 **gates**: small learned switches that decide what to write into memory, what to keep and what to output. This
-keeps the error signal from vanishing or exploding over long gaps, and LSTMs learned long-lag tasks that earlier
-RNNs could not.
+keeps the error signal from decaying over long gaps, and LSTMs learned long-lag tasks that earlier RNNs could not.
 
 ## 2.3 How an RNN turns speech into text
 
@@ -50,7 +50,8 @@ A speech recogniser built from RNNs has four parts:
 1. **Features.** The recording (16,000 numbers per second for 16 kHz audio) is cut into short overlapping
    frames, and each frame becomes a small vector describing which frequencies are present (a spectrogram).
 2. **Recurrent layers.** Several stacked LSTM layers read the frames. **Bidirectional** LSTMs read the frames
-   both forwards and backwards, so each frame "sees" what was said before and after it.
+   both forwards and backwards, so each frame "sees" what was said before and after it; Graves, Mohamed and
+   Hinton (2013) used them for speech.
 3. **Output per frame.** For every frame, the network gives a probability for each letter, plus a special
    **blank** symbol.
 4. **CTC.** Audio has far more frames than the text has letters, and we do not know which frame belongs to which
@@ -60,20 +61,24 @@ A speech recogniser built from RNNs has four parts:
    `hello`.
 
 This is a real, proven design. Graves, Mohamed and Hinton (2013) trained deep bidirectional LSTMs end-to-end and
-reached 17.7% phoneme error on the TIMIT benchmark, which they reported as the best score at the time. (That is
-an error rate on phonemes in read American English, not WER on accented clinical speech.)
+reached 17.7% phoneme error on the TIMIT benchmark, which they reported as the best score at the time. That
+result came from an RNN transducer (a related end-to-end method that adds a second network over the output
+letters) with pretraining, not from plain CTC. It is also an error rate on phonemes in read American English, not
+WER on accented clinical speech.
 
 ## 2.4 What this means for Ayamra
 
 Could Ayamra build its dictation system this way? **Yes, in principle.** The design takes a doctor's recording
-and produces text, with no hand-made rules about pronunciation. Our own small LSTM + CTC model (task S1) follows
-exactly the pipeline above.
+and produces text, with no hand-made rules about pronunciation. Our own small LSTM + CTC model (task S1) will
+follow the pipeline above.
 
 The questions are cost and accuracy:
 - An RNN must process the frames **one after another**, so training cannot be spread across the whole recording
-  at once.
+  at once. Vaswani et al. (2017) call this sequential nature a barrier: it "precludes parallelization within
+  training examples".
 - A model trained **from scratch** must learn everything about speech from Ayamra's own labelled recordings, and
-  accented, clinical, labelled speech is scarce.
+  accented, clinical, labelled speech is scarce: Olatunji et al. (2023) state that speech data is "non-existent
+  for the majority of African accents".
 
 Section 3 (Q2) compares this with the alternatives and tests it on the same AfriSpeech clips.
 
@@ -88,10 +93,16 @@ Section 3 (Q2) compares this with the alternatives and tests it on the same Afri
   labelling unsegmented sequence data with recurrent neural networks. *Proceedings of ICML 2006*, 369–376.
 - Graves, A., Mohamed, A., and Hinton, G. (2013). Speech recognition with deep recurrent neural networks.
   *ICASSP 2013*. arXiv:1303.5778.
+- Vaswani, A., et al. (2017). Attention is all you need. *NeurIPS 2017*. arXiv:1706.03762.
+- Olatunji, T., et al. (2023). AfriSpeech-200: Pan-African accented speech dataset for clinical and general domain
+  ASR. *Transactions of the ACL*. arXiv:2310.00274.
 
 ## Before this goes in the report (owner's checklist)
 - [ ] Read the abstract and the intro of each paper above; check every sentence that cites it.
-- [ ] Check Graves et al. (2013): 17.7% on TIMIT, in the abstract.
+- [x] Graves et al. (2013): 17.7% on TIMIT, bidirectional LSTM (full text read 2026-12-01; the 17.7% is the
+  RNN transducer with pretraining, wording fixed).
+- [x] Vaswani 2017 and Olatunji 2023 quotes checked in the full text (2026-12-01).
+- [ ] Still unread in full: Elman 1990, Bengio 1994, Hochreiter 1997, Graves 2006 (PDFs were unreadable for us).
 - [ ] Rewrite 2.1–2.4 in your own words; keep the worked example.
 - [ ] Cut to fit about 1.25 pages in the ACL template.
 - [ ] Bullet points in 2.4 become prose in the final report.
