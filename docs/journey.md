@@ -108,3 +108,21 @@ together like "Ifneeded" and "andinfiltrates", and one that is just junk ("Com p
 model that hears perfectly can still be marked wrong, for every model we test. It also may explain the strange "2."
 in our pilot clip. We didn't quietly fix the answers; we wrote it down and passed the decision to Opei, who owns how we
 score.
+
+### 2026-12-04 · Nana (Demo; Integrator) · Checking the first real numbers, and signing off the test set
+With my laptop broken, Opei is covering my demo work, so I took on the report integrator job: checking that every
+claim and number has something real behind it. Earlier in the week I set up one empty file per report section and
+checked Perfect's Q1 draft. The maths was right, but some sentences had no citation, and one talked about our RNN as if
+it already existed.
+
+This session I checked the first real results. I recomputed the scores from the saved files with our own scoring
+code, and they matched the log exactly (whisper-small on the 20 test clips: evidence/s1-whisper-small-d1.csv). The
+numbers were fine; the risk is in how we describe them. The test set is small and narrow (one accent label, clinical
+speech only, four speakers). One clip causes about a quarter of all the errors. And the doctors say punctuation out
+loud, which the model sometimes writes as "coma" or "full stone", so the "drop spoken punctuation" check misses some of
+it. I wrote all of this up as issues for the owners rather than changing their files.
+
+Elise asked me to review her D1 check. She wrote her own script and got the same 20 clips in the same order as
+Perfect's. I confirmed the file fingerprint and the clip list myself, approved her PR and merged it, so the test set is
+now officially reviewed. What I learned: matching numbers is the easy part. The hard part is making sure a sentence in
+the report claims no more than those numbers can carry.
