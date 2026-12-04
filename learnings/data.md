@@ -6,7 +6,7 @@ Owner: Elise   Backup: Perfect
 
 In the Hugging Face viewer, each row pairs a recording with a reference transcript. The `accent` and `domain` columns let us identify clips for a specific accent and speaking context. Elise played the proposed clinical Setswana clip and found its reference transcript.
 
-### D1: the 20-clip evaluation subset (built by Perfect covering for Elise, 2026-12-01; Elise to review)
+### D1: the 20-clip evaluation subset (built by Perfect covering for Elise, 2026-12-01; reviewed by Elise 2026-12-03)
 - Script: `src/manifest/make_manifest.py`. It reads only the text columns of every `dev` parquet file (no audio),
   keeps clinical Setswana clips, drops the M2 pilot clip, sorts by `audio_id`, and picks 20 with `random.Random(42)`.
   Then it saves only those 20 clips as 16 kHz mono WAV in `data/d1/clips/` (git-ignored) with `data/d1/manifest.csv`.
@@ -23,6 +23,16 @@ In the Hugging Face viewer, each row pairs a recording with a reference transcri
   - Listening (Perfect, by ear): "full stop" is said out loud; the voices sound South African, consistent with the
     labels. Anecdotal, one listener: never used as a result.
 - Reproduce: `PYTHONPATH=src .venv/bin/python -m manifest.make_manifest --out data/d1` (about 3 minutes).
+
+### D1 review (Elise, 2026-12-03)
+- Elise wrote her own selection script from ADR-2 without reusing Perfect's code (branch `d1-subset-manifest`,
+  not merged so the repo keeps one D1 script). It picked the **same 20 clips in the same order** as
+  `evidence/d1-manifest.csv`. Same counts: 3,227 dev clips, 146 eligible. Details: `evidence/d1-independent-check.txt`.
+- Meaning: the selection rule is coded correctly. It does NOT show that the rule is a good choice, because a mistake
+  in the rule would be shared by both scripts.
+- Not re-checked by Elise: the 4-speaker count, the transcript artefacts, the WAV export.
+- Open question for the team: `evidence/d1-manifest.csv` holds the reference transcripts in a public repo.
+  Check the dataset licence on the card before the final repo check (unverified).
 
 ## How to check it
 
