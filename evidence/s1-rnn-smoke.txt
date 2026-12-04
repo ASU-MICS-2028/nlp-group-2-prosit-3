@@ -1,0 +1,18 @@
+S1 RNN pipeline smoke test, 2026-12-04, laptop CPU. Workflow check only: 8 train clips, 1 epoch. NOT a result; the 20 test clips were not used.
+command: PYTHONPATH=src python -m models.train_rnn --cache <scratch>/cache --out <scratch>/run --n 8 --per-group 8 --epochs 1 --n-val 2 --batch-size 4  (HF_HUB_DOWNLOAD_TIMEOUT=120)
+first attempt failed: network timeout while downloading an audio block; download retries added, then rerun passed
+
+prepared 8/8 clips
+clips: 8   hours: 0.02
+accents (top 6): [('igala', 7), ('meru', 1)]
+domains: {'clinical': 8}
+skipped in the blocks read: {'duration': 13}
+4,329,255 parameters on cpu (no GPU)
+epoch 1/1  loss 21.444  val WER 1.000  0.0 min
+
+parameters: 4329255
+train clips: 6   validation clips: 2
+epochs: 1   batch: 4   lr: 0.0003   seed: 42
+python 3.12.13   torch 2.15.0   no GPU
+epoch,train_ctc_loss,val_wer,minutes
+1,21.4438,1.0000,0.02

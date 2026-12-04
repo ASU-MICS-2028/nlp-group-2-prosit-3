@@ -108,3 +108,11 @@ together like "Ifneeded" and "andinfiltrates", and one that is just junk ("Com p
 model that hears perfectly can still be marked wrong, for every model we test. It also may explain the strange "2."
 in our pilot clip. We didn't quietly fix the answers; we wrote it down and passed the decision to Opei, who owns how we
 score.
+
+### 2026-12-04 · Perfect (Models) · Building our own RNN
+With report, slides and code due Sunday, we wrote the small RNN the consultant suggested: sound becomes 80 numbers
+every 10 ms, a two-way LSTM reads them, and CTC turns its letter guesses into text. We made it impossible for the 20
+test clips to slip into training, after finding one of their ids in the training data. The first try on real data
+died on a network timeout, so we made downloads retry; the second try went end to end on a handful of clips. That
+only proves the plumbing. The real training happens on Colab. We also started a dated lessons file, because
+approving work is not the same as understanding it.

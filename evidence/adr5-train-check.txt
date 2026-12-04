@@ -1,0 +1,43 @@
+  dev file 1/6 read
+  dev file 2/6 read
+  dev file 3/6 read
+  dev file 4/6 read
+  dev file 5/6 read
+  dev file 6/6 read
+  train file 1/28 read
+  train file 2/28 read
+  train file 3/28 read
+  train file 4/28 read
+  train file 5/28 read
+  train file 6/28 read
+  train file 7/28 read
+  train file 8/28 read
+  train file 9/28 read
+  train file 10/28 read
+  train file 11/28 read
+  train file 12/28 read
+  train file 13/28 read
+  train file 14/28 read
+  train file 15/28 read
+  train file 16/28 read
+  train file 17/28 read
+  train file 18/28 read
+  train file 19/28 read
+  train file 20/28 read
+  train file 21/28 read
+  train file 22/28 read
+  train file 23/28 read
+  train file 24/28 read
+  train file 25/28 read
+  train file 26/28 read
+  train file 27/28 read
+  train file 28/28 read
+dev 3227 clips, train 57819 clips
+D1 test clips: 20; their speakers: 4
+test speakers also in train: 0  (ids hidden)
+test clip ids also in train: 1
+2,000 random train clips (seed 42, all accents): 6.05 h; longest 107.2 s; clips from test speakers: 0
+accents in that pick: [('yoruba', 506), ('igbo', 277), ('hausa', 205), ('swahili', 193), ('ijaw', 86), ('afrikaans', 61)]
+domains in that pick: {'general': 763, 'clinical': 1237}
+train setswana+clinical: 611 clips, 1.78 h, 15 speakers
+train setswana (any domain): 1273 clips, 3.74 h
