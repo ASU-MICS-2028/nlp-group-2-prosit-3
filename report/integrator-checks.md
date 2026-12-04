@@ -46,14 +46,14 @@ re-run (needs the parquet download), diagnostic B's un-glue list.
 | 4 | D1 build | Junk reference "Com pdf products 1302946g." is in the test set. The model wrote "on pdf products 1302946g full stock", so the speaker read the junk text aloud: not clinical speech. Team decides keep or drop (via an ADR), and the report says which | check claim | no |
 | 5 | s1 CSV | Errors that are not real mistakes under ADR-3: US vs UK spelling (tumour->tumor, grey->gray), abbreviations ("acute mi" -> "acute myocardial infarction", 1 S + 2 I). Whether the speaker said "MI" or the full words needs a listen. Worth naming in Section 6 next to the number-format issue | check claim | no |
 | 6 | s1 CSV | A real and dangerous clinical error not in the log's list: "a v nodal" (atrioventricular) -> "actual ventricular". Good example for Section 6.3 / 7 | minor (use it) | no |
-| 7 | log s1-whisper-d1 | D1 review: Elise's independent script picked the same 20 clips in the same order (PR #17, approved by Nana 2026-12-04; Nana re-checked the SHA-256 and the 20 ids). Blocks final only until #17 is merged. Not covered by either check: speaker count (3) and transcript artefacts (4) | blocks final until #17 merged | no |
+| 7 | log s1-whisper-d1 | D1 review: Elise's independent script picked the same 20 clips in the same order (PR #17, approved by Nana 2026-12-04; Nana re-checked the SHA-256 and the 20 ids). #17 merged 2026-12-04 (51a9c4b). Not covered by either check: speaker count (3) and transcript artefacts (4) | blocks final until #17 merged | yes (#17 merged 2026-12-04) |
 | 8 | m2-pilot-1 log + txt | Log says 5.4 min = load 60.6 s + transcribe 263.1 s, but the txt says transcribe "(includes model load)", so the load may be counted twice (then about 4.4 min). Timing only, not WER | minor | no |
 | 9 | report (future) | AfriSpeech paper's whisper-small clinical test WER (0.455, ADR-1) is NOT comparable with our 0.3065: different split (test vs our 20 dev clips), different normalisation. Report must not put them side by side as if comparable | honesty | no |
 | 10 | S1 fairness | whisper-small ran on an Apple M4 CPU; the RNN will train on Colab (ADR-5). WER is still comparable (same 20 clips, same scoring), run time is not. Log both hardware values | minor | no |
 | 11 | evidence/d1-manifest.csv | Holds the dataset's reference transcripts in our public repo (raised by Elise in PR #17). Read the licence on the dataset card before the final repo check; nobody has checked it yet (unverified) | check claim | no |
 
 Verdict: the numbers in the log are reproduced exactly from the committed CSVs. Before they go in the report:
-merge #17 (7), check the licence (11), decide 4, and word 3 and 9 honestly. 1 and 2 change how the diagnostics are described.
+check the licence (11), decide 4, and word 3 and 9 honestly. 1 and 2 change how the diagnostics are described.
 
 ## Sections 1, 3-8
 Not checked yet (skeletons only, 2026-12-01).
