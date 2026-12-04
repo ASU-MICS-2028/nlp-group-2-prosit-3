@@ -1,0 +1,32 @@
+D1 review: independent reproduction of the 20-clip subset (ADR-2), 2026-12-03
+Reviewer: Elise (D1 owner), reviewing Perfect's PR #13 (src/manifest/make_manifest.py, evidence/d1-manifest.csv).
+AI use: Claude Code helped write the independent script and this comparison (docs/ai-tools-usage.md).
+
+What was done
+- Elise wrote a separate script before seeing PR #13: branch d1-subset-manifest, commit fbb8d50
+  (src/data/export_metadata.py + src/data/select_subset.py, 8 tests). It was not merged (closed PR #16) so the repo
+  keeps one D1 script.
+- Same rules as ADR-2: evie-8/afrispeech-200, split dev, accent setswana, domain clinical, non-empty transcript,
+  pilot clip excluded, sort by audio_id, random.Random(42).sample(..., 20).
+- Run on Elise's MacBook (CPU), .venv with huggingface_hub 2.5.0, pyarrow 26.0.1.
+
+Independent run output
+  Read 3227 rows; 146 eligible (setswana, clinical, not pilot, non-empty transcript)
+  Wrote 20 rows (seed 42) to evidence/d1-manifest-seed42.csv   (on branch d1-subset-manifest)
+  SHA-256 of that file: 8126af22619214674bc8a29d09a4549be88d79fb02a80f998995f23f1055aa29
+  Running the selection twice gave the same hash.
+
+Comparison with Perfect's evidence/d1-manifest.csv (main)
+  Elise: 20 audio_ids   Perfect: 20 ids   identical set: True   identical order: True
+  Counts agree with evidence/d1-manifest-build.txt: 3,227 dev clips, 146 eligible.
+  Extra observation: all 147 clinical Setswana dev clips (146 + pilot) are in data/dev-00000-of-00006.parquet.
+
+Conclusion
+  The ADR-2 selection rule is implemented correctly: two separately written scripts give the same 20 clips
+  in the same order.
+
+What this check does NOT cover
+- A mistake in the rule itself would be shared by both scripts (same filter, same seed): agreement does not test
+  whether ADR-2 is a good choice.
+- The reference-transcript artefacts and the 4-speaker finding in learnings/data.md were not re-checked by Elise.
+- The audio export (16 kHz WAV) part of make_manifest.py was not re-run.
