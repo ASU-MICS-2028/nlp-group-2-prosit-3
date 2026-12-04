@@ -8,9 +8,13 @@ Owner: Nana   Backup: Elise (also checks Nana's own sections)
   headings and "TBD" slots. No content was written for the owners: each owner writes their own words.
 - **First integrator check:** Q1 (`02-q1-rnns.md`). 9 issues in `report/integrator-checks.md`, 4 must be fixed
   before the final PDF (sources read from abstracts only, a claim about S1 that does not exist yet, two uncited claims).
+- **Second integrator check (2026-12-04):** the M2, D1 and S1 whisper-small evidence. All three WERs reproduced
+  exactly from the committed CSVs (0.6000, 0.6000, 0.3065). 11 issues, mostly about wording: the test set is small and
+  narrow, one clip gives 24 of 99 errors, and the spoken-punctuation diagnostic misses some words ("coma", "hyphen").
 - Not done: the ACL LaTeX/PDF. The team decides Overleaf or repo first.
 
 ## How to check it
+- Recompute the S1 WER: `PYTHONPATH=src python -m evaluation.wer evidence/s1-whisper-small-d1.csv` (expect 0.3065).
 - Open `report/sections/` and compare the file list with the table in `report/outline.md`.
 - Recompute the Q1 worked example: `python3 -c "import math; h=0
 for x in (1,0,0): h=math.tanh(0.5*x+0.8*h); print(round(h,4))"` gives 0.4621, 0.3537, 0.2757.
