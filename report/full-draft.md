@@ -268,11 +268,18 @@ from the Hugging Face copy `evie-8/afrispeech-200`.
   together ("Ifneeded", "loopdiuretic"), and one reference is junk text ("Com pdf products 1302946g.")
   (evidence/d1-manifest-build.txt). We did not edit the references. **[TBD: team decision on keeping or dropping
   the junk clip, integrator issue 4; state it here.]**
-- **No leakage.** The pilot clip used for the first workflow test (M2) is excluded from the test set.
-- **Training data for the RNN.** Clips from the separate `train` split (57,819 clips) (ADR-5). The splits are
-  not perfectly separate: one test clip id also appears in `train`, though none of the 4 test speakers does
-  (evidence/adr5-train-check.txt). The training code therefore refuses any clip whose id or transcript matches a
-  test clip (src/models/train_rnn.py). **[TBD: exact clips, hours and accents used, from the final S1 run.]**
+- **Pilot clip.** The pilot clip used for the first workflow test (M2) is excluded from the test set.
+- **Training data for the RNN.** Clips from the separate `train` split (57,819 clips) (ADR-5); none of the 4 test
+  speakers appears in it (evidence/adr5-train-check.txt). **[TBD: exact clips, hours and accents used, from the
+  final S1 run.]**
+- **Same recordings in both splits.** During our investigation we found that 73 of the 3,227 clips in the `dev`
+  split also appear in the `train` split. Although in `train` they have a different speaker label and, in 69
+  cases, a different accent label, we discovered they are the same recordings. This was confirmed by comparing
+  their file path, transcript and duration (evidence/dev-train-duplicates.txt); for the one in our test set, the
+  audio bytes are identical. This means that a check that only compares speaker labels could miss these
+  duplicates. One of our 20 test clips is among them. The RNN's training code excludes any clip whose id or
+  transcript matches a test clip (src/models/train_rnn.py), and whisper-small was not trained on this data, so
+  neither model's result on our 20 clips is affected by these duplicates.
 
 ## B.3 Models
 
@@ -483,7 +490,8 @@ Paul J. Werbos. 1990. Backpropagation through time: What it does and how to do i
 | Figure 1 wiring: app → pipeline → input checks → model; run_eval → load_and_check → same model; `rnn:<checkpoint>` | src/demo/app.py, src/demo/pipeline.py, src/evaluation/run_eval.py lines 27-29 and 61, src/demo/whisper_model.py `make_transcriber` (the `rnn:` option is on PR #20) |
 | Figure 2 RNN: conv stride 2, 3 BiLSTM layers, 256 hidden, 38 characters + blank, greedy decoding, 25 ms/10 ms | src/models/rnn_ctc.py on PR #20 (lines 26-34, 66-118); re-check if #20 changes before merging |
 | Figure 2 Whisper: 30 s chunks, English, transcribe | src/demo/whisper_model.py; 680,000 h from Radford et al. (2023) [CHECK]; encoder/decoder description from Radford et al. and the model card |
-| 57,819 train clips; 1 test id also in train; 0 test speakers in train; exclusion rule | evidence/adr5-train-check.txt and src/models/train_rnn.py (both on PR #20, not yet merged: the report must not cite them until #20 is merged) |
+| 57,819 train clips; 1 test id also in train; 0 test speakers in train; exclusion rule | evidence/adr5-train-check.txt and src/models/train_rnn.py (merged in PR #20) |
+| 73 of 3,227 dev clips also in train; same path, transcript, duration; 0 same speaker label; 69 different accent; 1 in test set; audio bytes identical | evidence/dev-train-duplicates.txt (PR #26, Elise) |
 | worst clip text ("adnexa ... ovarian mass" → "nexus ... variant methods") | evidence/s1-whisper-small-d1.csv |
 | Table 2 numbers, 244M | ADR-1 (Table 4 read by web fetch; check in the PDF) |
 
