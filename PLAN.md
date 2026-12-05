@@ -54,7 +54,7 @@ Rotation rule: everyone runs the whole pipeline once on 10 clips and writes one 
 | Item | Owner | Proof file | Status |
 |---|---|---|---|
 | Code on GitHub | Elise | repo URL in README | todo |
-| GitHub link on page 1 of slides | Nana | slides file | todo |
+| GitHub link on page 1 of slides | Nana | slides/Prosit3_Group2_Presentation.pptx (slide 1) | done (deck added 5 Dec by Opei, covering Nana) |
 | GitHub link on page 1 of report | Nana | report PDF | todo |
 | Report under 10 pages, ACL-style (PDF: "similar to ACL or other NLP publications"; we use the official ACL template) | Nana | report PDF | todo |
 | Report content: answers Q1-Q4 with a scholarly case (rubric: Section A 20%) | all, split per outline | report/outline.md | todo |
