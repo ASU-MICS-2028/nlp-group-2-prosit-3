@@ -95,6 +95,11 @@ def read_audio(path: Path, notes: list[str] | None = None) -> tuple[np.ndarray, 
                 raise AudioError(
                     f"Could not read this file as audio. Supported formats: {SUPPORTED_FORMATS}."
                 ) from err
+        if samples.shape[0] > MAX_SECONDS * sample_rate:  # -t cut it at 61 s, so the true length is unknown
+            raise AudioError(
+                f"The recording is longer than {MAX_SECONDS:.0f} s; the limit is {MAX_SECONDS:.0f} s. "
+                "Please split it into shorter parts."
+            )
         kind = path.suffix.lstrip(".").upper() or "this"
         notes.append(f"Converted the {kind} file to WAV with ffmpeg before the checks.")
     if samples.shape[0] == 0:

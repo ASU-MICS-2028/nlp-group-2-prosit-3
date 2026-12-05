@@ -42,4 +42,4 @@ $ pytest -q tests/test_app.py   (with gradio 6.31.0 installed)
 5 passed in 2.59s
 
 $ pytest -q   (whole suite, gradio not installed)
-82 passed, 2 skipped in 3.06s
+82 passed, 2 skipped in 2.04s (after review fix: long converted clips say "longer than 60 s")
