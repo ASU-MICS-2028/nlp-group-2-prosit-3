@@ -5,6 +5,7 @@
 | 2026-11-19 | Perfect | Repo skeleton and knowledge/understanding.md | Claude Code | TBD: read every file and ran the self-test |
 | 2026-11-24 | Elise | M0 ADR-2 pilot clip proposal and PR handoff | Codex | Elise confirmed the split, accent, domain, reference transcript, and audio playback in Hugging Face. |
 | 2026-11-24 | Opei | E1 WER code, tests, learnings note, ADR-3 draft | Claude Code | TBD: read every line, re-work the 5 viva answers by hand |
+| 2026-11-24 to 2026-11-30 | Nana | ADR-4 draft; M3 input checks, stub pipeline and tests; learnings/demo-deploy.md | Claude Code | TBD (Nana): read every line, run the tests, check each ADR-4 claim against the docs |
 | 2026-12-01 | Perfect | ADR-1 model choice: read AfriSpeech-200 Table 4 and model cards, drafted ADR-1 and learnings/models.md | Claude Code | TBD: open Table 4 in the PDF and confirm the quoted numbers |
 | 2026-12-01 | Perfect | Q1 section draft (RNNs, LSTM, CTC) + 5 sources confirmed from abstracts | Claude Code | TBD: read each abstract, rewrite draft in own words; worked example re-computed in Python |
 | 2026-12-01 | Opei | M3 Gradio page, Whisper adapter, eval runner (covering Nana) | Claude Code | TBD: run the demo with whisper-small on the laptop and read every line |
@@ -15,4 +16,6 @@
 | 2026-12-01 | Perfect (covering Elise) | D1: wrote src/manifest/make_manifest.py + tests, built 20-clip manifest, checked speakers and transcript artefacts | Claude Code | TBD: Elise reviews selection rule and artefact list |
 | 2026-12-03 | Elise | D1 review: independent selection script (branch d1-subset-manifest, not merged), comparison with Perfect's manifest, review notes | Claude Code | Elise ran the export and selection herself; same 20 ids as evidence/d1-manifest.csv. TBD: read src/manifest/make_manifest.py line by line |
 | 2026-12-04 | Nana | R1 integrator check of M2/D1/S1 results evidence (WER recomputed from CSVs) | Claude Code | TBD: re-run `python -m evaluation.wer evidence/s1-whisper-small-d1.csv`; read issues 1-11 against the CSV |
+| 2026-12-04 | report compiler | R1 full report draft (report/full-draft.md) from PDF Section A + repo evidence; per-clip spread script + evidence; architecture figures (report/figures/make_figures.py) | Claude Code | TBD: check every row of the claim-to-evidence map; re-run experiments/per_clip_spread.py; check each figure box against the code |
+| 2026-12-05 | Nana | R1 full draft wording fixes (#23): accent-robustness claim tied to training data not architecture, benchmark wording, 29/99 errors, Q3 CHECK markers, scope sentence | Claude Code | TBD: Elise reviews the changed sentences against Table 2 and the sensitivity file |
 | 2026-12-05 | Opei | M3: demo accepts MP3/M4A/OGG/FLAC/WEBM via ffmpeg fallback in src/demo/audio_checks.py + 9 tests | Claude Code | TBD: upload a real phone voice note in Colab and check the converted note appears |

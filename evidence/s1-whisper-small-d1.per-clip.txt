@@ -1,0 +1,9 @@
+# Diagnostic (not headline), 2026-12-04 17:33 UTC, commit 4f0c201 + uncommitted script
+# command: PYTHONPATH=src python experiments/per_clip_spread.py evidence/s1-whisper-small-d1.csv
+# machine: Windows-11-10.0.26300-SP0 3.13.5
+file: evidence/s1-whisper-small-d1.csv  clips: 20
+corpus WER: 99/323 = 0.3065
+errors per clip (high to low): [24, 9, 9, 8, 7, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 1, 0]
+worst clip: 24 errors on 23 reference words (24% of all errors)
+corpus WER without the worst clip: 75/300 = 0.2500
+per-clip WER: median 0.2679, min 0.0000, max 1.0435

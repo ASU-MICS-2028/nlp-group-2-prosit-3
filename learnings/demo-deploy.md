@@ -23,6 +23,19 @@ Owner: Nana (Opei covering from 1 Dec, Nana's laptop is broken)   Backup: Opei
   audio 30 s at a time (`CHUNK_SECONDS`); it only costs time and memory. Measured here with the stub model: a 41 min
   stereo 44.1 kHz M4A took 11 s to convert and check and used about 1.7 GB of memory at peak (Colab has about 12 GB).
   Above 5 minutes the page warns that it will take a while. Use a GPU runtime in Colab for long files.
+## Input checks in detail (#2, Nana)
+- `src/demo/audio_checks.py`: every recording goes through `load_and_check` before the model. In order, cheapest first:
+  file given and not 0 bytes -> readable as audio -> has frames -> under 60 s -> mixed to mono -> not silent ->
+  resampled to 16 kHz. Fixes (mono, resampling) add a note for the doctor; upsampling (e.g. 8 kHz phone audio) adds a
+  "lower accuracy" warning. Unusable input stops with a plain message (`AudioError`).
+- `src/demo/stub_model.py`: a fake model with the shape the real one must keep: `(samples, sample_rate) -> text`.
+- `src/demo/pipeline.py`: `transcribe_file` = input checks -> model -> output checks. It never crashes: bad audio,
+  empty/None transcript, a model bug or out-of-memory all come back as a `DemoResult` with `ok=False` and a message.
+  Every good transcript carries a "DRAFT, a clinician must check it" warning.
+- Settings that are our choices, not facts (constants at the top of `audio_checks.py`): 60 s limit, silence threshold
+  (RMS 0.001), 16 kHz target.
+- Tests for these two files: `tests/test_audio_checks.py tests/test_pipeline.py`, 19 passed on 2026-11-24 (commit
+  97b76b1, synthetic audio only): `evidence/m3-audio-checks-pytest.txt`.
 
 ## How to check it
 ```
@@ -41,6 +54,13 @@ Screenshot with the stub model: `evidence/m3-demo-stub-screenshot.png`.
 - ffmpeg: a free command-line program that converts between almost all audio and video formats.
 - Codec / container: the codec is how the sound is compressed (AAC, Opus, MP3); the container is the file wrapper (.m4a, .webm).
 - Sample rate: how many numbers per second describe the sound; Whisper expects 16,000.
+- Resampling: converting audio to another sample rate; downsampling lowers it, upsampling raises it.
+- Nyquist limit: a sample rate can only capture frequencies up to half its value (16 kHz -> up to 8 kHz).
+- Aliasing: false sounds created when you drop samples without first filtering out high frequencies.
+- Mono / stereo: one audio channel / two channels.
+- RMS (root mean square): average loudness of a clip; we call it silent below 0.001.
+- Dependency injection: passing the model in as an argument, so tests can plug in fake models.
+- Validation layer: code that checks and cleans input before it reaches the model.
 
 ## Viva questions (optional, see PR #5)
 1. Q: Why does the demo start with a stub model by default?
@@ -60,7 +80,11 @@ Screenshot with the stub model: `evidence/m3-demo-stub-screenshot.png`.
 - Microphone recording was not tried (upload only, in a headless browser).
 - Speed on CPU and memory use of whisper-small are unknown (ADR-1 "not verified").
 - No deployment (C3).
+- Input checks: MP3/M4A files, noisy audio, very quiet speech near the silence threshold and a real out-of-memory
+  crash (only simulated) were never tried.
 
 ## Sources used
 - openai/whisper-small model card (30 s window, sizes) and Olatunji et al. (2023) Table 4, via ADR-1 (Perfect).
 - Gradio docs (Audio component) are listed in the reading list but were not opened for this change; the page was checked by running it with gradio 6.31.0.
+- python-soundfile docs (`soundfile.read`), librosa docs (`librosa.resample`), pytest docs (`tmp_path`, `parametrize`):
+  used by the input checks and their tests (check it exists; not opened for this note).
