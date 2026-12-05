@@ -48,6 +48,16 @@ The model is not broken; the *score* does not transfer. From AfriSpeech-200 Tabl
   un-glue 14 reference artefacts. About a third of the errors are not hearing errors. Headline stays 0.3065 until ADR-3.
 - Context, not comparison: the AfriSpeech paper reports 0.372 for whisper-small on clinical dev (different subset).
 
+## S1 step 2: our own RNN/CTC, code (2026-12-04, not yet trained)
+- `src/models/rnn_ctc.py`: 80 log-mel features -> convolution (halves time steps) -> 3 bidirectional LSTM layers
+  (256 units) -> per-step character scores -> greedy CTC decoding. 4,329,255 parameters.
+- `src/models/train_rnn.py`: takes random blocks of `train`, excludes test ids and test transcripts, saves a
+  checkpoint every epoch and resumes after a disconnect. Notebook: `notebooks/s1_rnn_colab.ipynb`.
+- Scored with the same runner as Whisper: `--model rnn:<checkpoint>`.
+- Tested: `tests/test_rnn_ctc.py` (suite: 85 passed, 1 skipped) and a tiny real-data run (evidence/s1-rnn-smoke.txt).
+- What went wrong: the first real-data run died on a network timeout, so downloads now retry.
+- NOT tested: GPU, the Colab notebook, a full training run, the RNN on the 20 test clips.
+
 ## How to check it
 - Open the AfriSpeech-200 paper (arXiv 2310.00274), Table 4, and compare the numbers quoted in ADR-1.
 - Open the whisper-small model card and find the size table and the "up to 30s" sentence.
