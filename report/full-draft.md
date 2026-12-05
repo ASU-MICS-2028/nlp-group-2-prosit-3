@@ -23,18 +23,21 @@ Ayamra's four questions in two sections. Section A explains what RNNs are and ho
 compares them with the alternatives (Q2) and gives our recommendation (Q3). Section B answers whether we can
 build that recommendation (Q4) by describing what we built and measured. We argue that RNNs, especially LSTMs
 trained with connectionist temporal classification (CTC), are a sound design but no longer the best one:
-pre-trained transformers are more accurate, faster to train and far more robust to accents. We recommend a
-pre-trained transformer encoder-decoder (Whisper), run inside the hospital and adapted to its doctors. To test
+pre-trained transformers lead on published benchmarks and train in parallel, and models pre-trained on large,
+varied audio lose much less accuracy on African-accented speech. We recommend a pre-trained transformer
+encoder-decoder (Whisper), run inside the hospital, with fine-tuning on Ayamra's own speech as the next step to
+test. **[CHECK: Q3 owner (Elise) confirms this recommendation.]** To test
 this, we built a dictation demo with input checks and a mandatory clinician-review warning. We also measured
 whisper-small, zero-shot, on 20 clinical Setswana-accented clips from AfriSpeech-200: word error rate (WER)
-0.3065. About a third of those errors come from spoken punctuation and transcript artefacts, not from mishearing
-speech. The rest include dangerous clinical errors (for example "metastases" heard as "matters"), so every
+0.3065. Roughly 30% of those errors (29 of 99) come from spoken punctuation and transcript artefacts, not from
+mishearing speech. The rest include dangerous clinical errors (for example "metastases" heard as "matters"), so every
 transcript must be checked by a clinician. **[TBD: one sentence with the RNN/CTC result on the same clips, from
 experiments/log.md.]**
 
 ## 1 Introduction
 
-Doctors spend a large part of their time writing notes. Speaking is faster than writing, so Ayamra asked for a
+Ayamra reports that its doctors spend a large part of their time writing notes. Speaking is faster than writing,
+so Ayamra asked for a
 system that turns a doctor's dictation into text. In speech-recognition terms this is large-vocabulary,
 continuous, speaker-independent automatic speech recognition (ASR) (Jurafsky and Martin, 2025, ch. 16), with
 three extra difficulties: African-accented English, clinical vocabulary (drug names, anatomy), and the habits of
@@ -50,7 +53,9 @@ Section A answers Q1–Q3 from the literature (§A.1–A.4). Section B answers Q
 measurements (§B.1–B.6) and ends with limitations and ethical considerations (§B.7–B.8), following ACL practice.
 Throughout, we judge each approach against five requirements for Ayamra: (i) low WER on accented clinical
 English; (ii) robustness to accents and recording conditions; (iii) usable text output (punctuation, numbers);
-(iv) acceptable speed on ordinary hospital hardware; and (v) patient privacy.
+(iv) acceptable speed on ordinary hospital hardware; and (v) patient privacy. Our own measurements are small:
+20 clips, one accent label, clinical speech only and four speaker IDs, so they describe those clips, not African
+accents in general (§B.7).
 
 ---
 
@@ -117,8 +122,9 @@ $$\text{WER} = \frac{S + D + I}{N} \qquad (3)$$
 where $S$, $D$ and $I$ are the word substitutions, deletions and insertions needed to turn the system's output
 into the reference, and $N$ is the number of reference words. *Example from our own results (§B.6):* 46
 substitutions, 1 deletion and 52 insertions against 323 reference words give $(46+1+52)/323 = 0.3065$. So the
-answer to Q1 is yes: RNNs give a complete, well-understood way to build the system. We built a small version of
-exactly this pipeline (§B.3).
+answer to Q1 is yes: RNNs give a complete, well-understood way to build the system. We implemented a small
+version of this pipeline (§B.3); **[TBD: once the S1 training run is logged, say it was trained and tested on the
+same 20 clips.]**
 
 ## A.3 Are RNNs the best approach? (Q2)
 
@@ -167,7 +173,7 @@ average). Commercial ASR has also shown large error gaps between speaker groups 
 | Criterion | RNN (LSTM/GRU with CTC, LAS or RNN-T) | Pre-trained transformer (Whisper, wav2vec 2.0) |
 |---|---|---|
 | Accuracy | Strong with large labelled data; behind transformers on most benchmarks (Karita et al., 2019) | State of the art (Table 1) |
-| Accents | Only the accents in its training data | Much smaller loss on African accents (Table 2) |
+| Accents | Only the accents in its training data | Pre-trained on large, varied audio; whisper-small loses far less than LibriSpeech-only wav2vec2 on African accents (Table 2) |
 | Data Ayamra must label | Hundreds to thousands of hours to train from scratch | Usable zero-shot; fine-tune with far less |
 | Training | Sequential in time; hard to parallelise (Vaswani et al., 2017) | Parallel; scales to very large corpora |
 | Output text | Bare letters; punctuation and casing need extra models | Whisper writes punctuation and casing |
@@ -201,7 +207,8 @@ We do **not** recommend building Ayamra's system with RNNs. We recommend:
 5. **RNNs only where they are strongest.** If Ayamra later needs word-by-word streaming on low-power devices, a
    streaming transducer (RNN-T or a streaming Conformer) can serve that one component (He et al., 2019).
 
-The reasons are: accuracy (Karita et al., 2019; Table 1), robustness to accents (Table 2), data cost (pre-training
+The reasons are: accuracy (Karita et al., 2019; Table 1), robustness to accents from varied pre-training data
+(Table 2; both models in it are transformers, so it shows the effect of training data, not of architecture), data cost (pre-training
 removes most of the labelling), and fitness for dictation (Whisper's decoder writes punctuated text).
 
 ---
@@ -340,7 +347,8 @@ number should be read as approximate.
 2. **Reference artefacts and conventions.** The model writes "if needed" where the reference has "Ifneeded";
    it also writes US spellings ("tumor" for "tumour") and expands "acute MI" to "acute myocardial infarction".
    These are not mishearings. Also un-gluing 14 reference artefacts gives 0.2090 (diagnostic only, same file).
-   Together, these two groups account for about a third of the errors.
+   Together, these two diagnostics remove 29 of the 99 counted errors (99 → 70), roughly 30%; because the
+   punctuation rule is a lower bound, the true share is somewhat higher.
 3. **Real clinical errors**, which are the dangerous ones:
    "suppository" → "supervisory"; "loop diuretic" → "lube diuretic"; "metastases develop rarely" → "matters this
    is developed rarely"; "A-V nodal conduction" → "actual ventricular nodal conduction"
@@ -389,9 +397,10 @@ doctors' accents, and secure deployment.
 ## Conclusion
 
 RNNs, and LSTMs with CTC in particular, are a sound way to turn speech into text (Q1), but they are not the best
-way for Ayamra today (Q2): pre-trained transformers are more accurate, train in parallel and, above all, lose far
-less accuracy on African-accented speech. We recommend a pre-trained Whisper model, run inside the hospital,
-adapted to its doctors, followed by a dictation layer and a mandatory clinician check (Q3). Our prototype and
+way for Ayamra today (Q2): pre-trained transformers lead on published benchmarks, train in parallel, and models
+pre-trained on large, varied audio lose far less accuracy on African-accented speech. We recommend a pre-trained
+Whisper model run inside the hospital, fine-tuned on its doctors' speech once that is tested, followed by a
+dictation layer and a mandatory clinician check (Q3). **[CHECK: Q3 owner confirms.]** Our prototype and
 measurements show this can be built with open tools on free compute (Q4): whisper-small reached WER 0.3065 on 20
 clinical Setswana clips, and its remaining errors show exactly where adaptation and human review are needed.
 **[TBD: one clause on the RNN result.]** Next steps: fine-tune on AfriSpeech clinical speech, add spoken-command
