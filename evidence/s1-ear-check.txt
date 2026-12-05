@@ -1,0 +1,6 @@
+Ear check of four D1 test clips, 2026-12-05, one listener (Perfect). Not a full transcription check.
+1. 7a1cdb2a.../bdf6437f...  speaker says "suppository" (whisper-small wrote "supervisory"): model error confirmed.
+2. 38848a69.../391f99d2...  "loop" or "lube": listener unsure, sounds more like "lube". NOT a confirmed model error.
+3. 60dee271.../bda04a34...  speaker says "metastases" (model wrote "matters"): model error confirmed.
+4. f0400f6f.../f48981b6...  speaker reads "com pdf products...": the junk reference text is really spoken.
+Note: the s1-whisper-d1 log row lists loop->lube among clinical errors; read it with item 2.

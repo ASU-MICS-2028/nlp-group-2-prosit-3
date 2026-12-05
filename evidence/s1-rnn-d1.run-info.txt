@@ -1,0 +1,4 @@
+parameters: 4329255
+train clips: 1900   validation clips: 100
+epochs: 30   batch: 16   lr: 0.0003   seed: 42
+python 3.13.16   torch 2.14.1+cu130   Tesla T4
