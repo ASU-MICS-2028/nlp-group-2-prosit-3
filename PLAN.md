@@ -42,7 +42,7 @@ Rotation rule: everyone runs the whole pipeline once on 10 clips and writes one 
 | ID | Task | Owner | Blocked-by | Done-when | Status |
 |---|---|---|---|---|---|
 | C2 | Fine-tuning | Perfect | S1 | measured WER change | todo |
-| C1 | Per-accent and clinical vs general analysis | Opei | S1 | table in report + evidence | doing (report tool `evaluation.report` ready; checked on the M2 pilot CSV; waits on S1 runs over the D1 subset) |
+| C1 | Per-accent and clinical vs general analysis | Opei | S1, a wider test set (D1 has one accent and one domain) | table in report + evidence | doing (report tool ready; on D1 it gives one row per group, so no comparison yet; wider-set plan in learnings/evaluation.md, proposed to the team 5 Dec) |
 
 ## Could (cut from the bottom first)
 | ID | Task | Owner | Blocked-by | Done-when | Status |

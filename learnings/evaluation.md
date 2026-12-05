@@ -49,6 +49,23 @@ Report on real runs (after S1):
 python -m evaluation.report --run whisper-small=evidence/s1-whisper-small.csv --run rnn-ctc=evidence/s1-rnn-ctc.csv --out evidence/s1-c1-report.md
 ```
 
+## C1 status and the single-accent limit (5 Dec)
+- D1 (the test set) is 20 clips, all **Setswana** and all **clinical**, from 4 speakers. Running
+  `evaluation.report` on the whisper-small run gives one accent row and one domain row (both 0.3065), so C1 has
+  nothing to compare yet. This is a limit of the test set, not of the tool.
+- **What C1 needs:** the same model(s) on clips from several accents and from both domains. Proposed plan (for the
+  team, not done):
+  1. Keep D1 unchanged (the S1 comparison and the report already use it).
+  2. Add a separate C1 set from the same `dev` split with Perfect's `make_manifest.py` (it takes `--accent`,
+     `--domain`, `--n`, `--seed`): first `--count-only` per accent/domain to see what exists, then e.g. 10 clips
+     each for Setswana-general plus 2-3 other accents x {clinical, general}, seed 42, excluding D1 ids.
+  3. Join the manifests (same columns), run `evaluation.run_eval` with whisper-small, then `evaluation.report`.
+  Rough cost from s1-whisper-d1 (239 s audio in 44 s on a laptop CPU): about 100 clips is a few minutes.
+- Groups of 10 clips are still small: `evaluation.report` flags groups under 5 clips, and any difference must be
+  written as "on these clips", with no claim about accents in general.
+- The RNN (ADR-5) trains on `train` with its own filter; if it never saw other accents, comparing it on a
+  multi-accent C1 set measures that gap too. Say so if the RNN is run on the C1 set.
+
 ## Glossary (every technical term in one line)
 - WER: (substitutions + deletions + insertions) / reference words; lower is better; can be above 1.
 - Reference: the human (correct) transcript. Hypothesis: what the model wrote.
