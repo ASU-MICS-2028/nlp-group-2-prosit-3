@@ -89,11 +89,20 @@ watch progress (**validation**). A **checkpoint** is saved after each epoch so a
 Our expectation (a guess until the run): a very high WER, because the model starts from nothing with a few hours
 of audio.
 
+## 2026-12-05 · Lesson J: our RNN's result, and how to read it
+On the same 20 clips: **our RNN 1.0217, whisper-small 0.3065** (runs `s1-rnn-d1`, `s1-whisper-d1`).
+- 1.0217 means more mistakes (330) than there are correct words (323). Only 23 words came out right.
+- The **loss** (practice error) fell from 3.91 to 0.97, but WER on 100 clips it did not learn from stayed near 1:
+  it got better on what it practised, not on new speech.
+- Why it is far behind: it started from nothing with about 5 hours of mixed-accent audio and minutes of training;
+  Whisper was pretrained by others on far more audio. These are several differences at once, so we cannot say how
+  much is due to "RNN" itself.
+- If asked "would more training fix it?": we did not test that.
+
 ---
 
 ## Not yet covered
 - Transformer attention in detail and how Whisper's decoder writes text.
-- Our RNN's actual result (not run yet).
 
 ## Look it up (each also in knowledge/reading-list.md)
 - Olatunji et al. (2023), AfriSpeech-200, TACL, arXiv:2310.00274. `sure`

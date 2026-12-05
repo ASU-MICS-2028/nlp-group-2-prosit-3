@@ -1,0 +1,4 @@
+clips: 2000   hours: 5.06
+accents (top 6): [('yoruba', 660), ('hausa', 230), ('swahili', 200), ('ijaw', 145), ('isizulu', 139), ('afrikaans', 100)]
+domains: {'clinical': 1205, 'general': 795}
+skipped in the blocks read: {'duration': 212}

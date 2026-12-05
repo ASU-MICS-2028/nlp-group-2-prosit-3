@@ -31,8 +31,8 @@ this, we built a dictation demo with input checks and a mandatory clinician-revi
 whisper-small, zero-shot, on 20 clinical Setswana-accented clips from AfriSpeech-200: word error rate (WER)
 0.3065. Roughly 30% of those errors (29 of 99) come from spoken punctuation and transcript artefacts, not from
 mishearing speech. The rest include dangerous clinical errors (for example "metastases" heard as "matters"), so every
-transcript must be checked by a clinician. **[TBD: one sentence with the RNN/CTC result on the same clips, from
-experiments/log.md.]**
+transcript must be checked by a clinician. On the same clips, our own small RNN (BiLSTM with CTC), trained from scratch on 1,900 clips,
+reached WER 1.0217: it produced no usable transcript.
 
 ## 1 Introduction
 
@@ -123,8 +123,8 @@ where $S$, $D$ and $I$ are the word substitutions, deletions and insertions need
 into the reference, and $N$ is the number of reference words. *Example from our own results (§B.6):* 46
 substitutions, 1 deletion and 52 insertions against 323 reference words give $(46+1+52)/323 = 0.3065$. So the
 answer to Q1 is yes: RNNs give a complete, well-understood way to build the system. We implemented a small
-version of this pipeline (§B.3); **[TBD: once the S1 training run is logged, say it was trained and tested on the
-same 20 clips.]**
+version of this pipeline (§B.3); it was trained on other clips and tested on the
+same 20 clips (§B.6).
 
 ## A.3 Are RNNs the best approach? (Q2)
 
@@ -266,13 +266,17 @@ from the Hugging Face copy `evie-8/afrispeech-200`.
 - **What the test set really is.** The 20 clips come from only 4 speakers (9, 5, 3 and 3 clips), labelled South
   Africa and Botswana. At least 8 of the 20 reference transcripts contain text-extraction artefacts: words glued
   together ("Ifneeded", "loopdiuretic"), and one reference is junk text ("Com pdf products 1302946g.")
-  (evidence/d1-manifest-build.txt). We did not edit the references. **[TBD: team decision on keeping or dropping
-  the junk clip, integrator issue 4; state it here.]**
+  (evidence/d1-manifest-build.txt). We did not edit the references. We kept the junk clip: listening to it confirms the speaker
+  reads that text aloud, and removing a clip after seeing the scores would risk choosing results (ADR-6).
 - **No leakage.** The pilot clip used for the first workflow test (M2) is excluded from the test set.
 - **Training data for the RNN.** Clips from the separate `train` split (57,819 clips) (ADR-5). The splits are
   not perfectly separate: one test clip id also appears in `train`, though none of the 4 test speakers does
   (evidence/adr5-train-check.txt). The training code therefore refuses any clip whose id or transcript matches a
-  test clip (src/models/train_rnn.py). **[TBD: exact clips, hours and accents used, from the final S1 run.]**
+  test clip (src/models/train_rnn.py). The final run used 2,000 clips (5.06 h): 1,900 for training and
+  100 held out for validation; 1,205 clinical and 795 general; the largest accent groups were Yoruba (660), Hausa
+  (230), Swahili (200), Ijaw (145), isiZulu (139) and Afrikaans (100). They came from random blocks of the split,
+  skipping 212 clips in those blocks for length (evidence/s1-rnn-d1.data-summary.txt). The training accent mix
+  therefore differs from the all-Setswana test set.
 
 ## B.3 Models
 
@@ -282,8 +286,9 @@ from the Hugging Face copy `evie-8/afrispeech-200`.
 2. **Our own BiLSTM + CTC, trained from scratch** (ADR-5): the consultant's approach in miniature. 80-band log-mel
    features at 16 kHz, bidirectional LSTM layers, and a CTC output over characters plus blank; 4.33 million
    parameters (Figure 2, right; src/models/rnn_ctc.py, src/models/train_rnn.py). A pipeline smoke test on 8 clips ran end to end
-   (evidence/s1-rnn-smoke.txt); that test is a workflow check, not a result. **[TBD: final training setup: clips,
-   epochs, GPU, minutes, seed.]**
+   (evidence/s1-rnn-smoke.txt); that test is a workflow check, not a result. Final run: 30 epochs, batch 16, learning rate 3e-4, seed 42, on a Colab Tesla T4;
+   the epochs took 7.3 minutes in total, excluding data download (evidence/s1-rnn-d1.run-info.txt,
+   evidence/s1-rnn-d1.history.csv).
 
 By design this comparison is *a small RNN on our budget* versus *a large pre-trained transformer*. It shows what
 Ayamra would get from each path with limited labelled data; it is not a verdict on RNNs in general.
@@ -322,7 +327,7 @@ words. The code passes hand-worked tests and agrees with the `jiwer` library on 
 | Run | Model | Test data | WER | Hardware | Log row |
 |---|---|---|---|---|---|
 | s1-whisper-d1 | whisper-small, zero-shot | 20 clinical Setswana clips (D1) | **0.3065** (99/323: S 46, D 1, I 52) | Apple M4 laptop, CPU | s1-whisper-d1 |
-| **[TBD]** | our BiLSTM + CTC, from scratch | same 20 clips | **[TBD]** | Colab GPU **[TBD type]** | **[TBD]** |
+| s1-rnn-d1 | our BiLSTM + CTC, from scratch | same 20 clips | **1.0217** (330/323: S 272, D 28, I 30) | Colab Tesla T4 GPU | s1-rnn-d1 |
 
 *Table 4: Main result. Same clips, normalisation and WER code for both rows. Run times are not comparable
 across hardware.*
@@ -350,17 +355,21 @@ number should be read as approximate.
    Together, these two diagnostics remove 29 of the 99 counted errors (99 → 70), roughly 30%; because the
    punctuation rule is a lower bound, the true share is somewhat higher.
 3. **Real clinical errors**, which are the dangerous ones:
-   "suppository" → "supervisory"; "loop diuretic" → "lube diuretic"; "metastases develop rarely" → "matters this
+   "suppository" → "supervisory"; "metastases develop rarely" → "matters this
    is developed rarely"; "A-V nodal conduction" → "actual ventricular nodal conduction"
    (evidence/s1-whisper-small-d1.csv). Each changes or destroys the clinical meaning, and each reads fluently,
    so a busy reader might not notice it.
 
 The headline stays 0.3065 under our agreed scoring rules; the diagnostics explain it, they do not replace it.
 
-**The RNN.** **[TBD: result and two sentences of interpretation once the run is logged. If the run is not
-finished in time, write: "The RNN/CTC model was implemented and passed a pipeline test (evidence/
-s1-rnn-smoke.txt) but was not trained to completion within our free compute; we therefore have no measured
-RNN result on the test clips." Do not write any expected value.]**
+**The RNN.** Our BiLSTM + CTC reached WER 1.0217 on the same 20 clips: only 23 of the 323 reference words came
+out right, and the extra words push the rate above 1 (evidence/s1-rnn-d1.summary.txt). The output sometimes
+resembles the sound without being the word ("hidose" for "high-dose", "larings" for "larynx"), but no transcript
+is usable (evidence/s1-rnn-d1.csv). Its training loss fell from 3.91 to 0.97 over 30 epochs, while WER on the 100
+held-out training-split clips stayed near 1 (best 0.9435, epoch 26; evidence/s1-rnn-d1.history.csv): it fitted its
+training clips better without learning to transcribe new ones well. The run was short (7.3 minutes of epochs), and
+we did not test whether more epochs, more data or tuning would help. This result describes *this small RNN with
+this data and training*, not RNNs in general.
 
 **Answer to Q4.** Yes, with conditions. With open tools and free compute we built a working dictation pipeline
 around the recommended model, measured it on real accented clinical speech, and found it usable as a draft
@@ -376,7 +385,10 @@ doctors' accents, and secure deployment.
   split; our 0.3065 is on 20 *dev* clips with different normalisation. The two numbers must not be compared.
 - **Noisy references.** Glued words and one junk transcript inflate the WER of every model equally.
 - **No fine-tuning** of Whisper was done (planned as a next step), so we show the zero-shot starting point only.
-- **Not tested:** nobody re-listened to the 20 clips word by word; noisy wards, phone-quality audio, recordings
+- **The RNN comparison is not like for like.** It differs from Whisper in architecture, size, pre-training and
+  training data at once, so it cannot isolate the effect of using an RNN. One training run, one seed, no tuning.
+- **Not tested:** one team member listened to only four clips (suppository, metastases and the junk text were
+  confirmed; "loop" versus "lube" could not be told apart, so we do not count it as a proven model error); noisy wards, phone-quality audio, recordings
   over 60 s and real doctors were not tested; the demo was run with the real model on one self-recorded clip only.
 - **Hardware differs** between the two models (laptop CPU versus Colab GPU), so only WER is compared, not speed.
 
@@ -391,8 +403,10 @@ doctors' accents, and secure deployment.
   per accent and per gender before launch; our tooling already produces per-group tables.
 - **Hallucination.** Whisper can produce fluent text that was not spoken, for example over silence; our silence
   check reduces but does not remove this risk.
-- **Data licence.** **[TBD: confirm on the AfriSpeech-200 dataset card that sharing the 20 reference transcripts
-  in evidence/d1-manifest.csv is allowed (integrator issue 11).]**
+- **Data licence.** The original dataset, `intronhealth/afrispeech-200`, is tagged CC BY-NC-SA 4.0; the copy we
+  used shows no licence tag (both checked 2026-12-05). We therefore treat the 20 reference transcripts in our
+  repository under the original licence: attribution, non-commercial use, share-alike (evidence/DATA-LICENCE.md).
+  A commercial deployment by Ayamra should not rely on this data without checking the permission it needs.
 
 ## Conclusion
 
@@ -403,7 +417,8 @@ Whisper model run inside the hospital, fine-tuned on its doctors' speech once th
 dictation layer and a mandatory clinician check (Q3). **[CHECK: Q3 owner confirms.]** Our prototype and
 measurements show this can be built with open tools on free compute (Q4): whisper-small reached WER 0.3065 on 20
 clinical Setswana clips, and its remaining errors show exactly where adaptation and human review are needed.
-**[TBD: one clause on the RNN result.]** Next steps: fine-tune on AfriSpeech clinical speech, add spoken-command
+Our own small RNN, trained from scratch on about 5 hours of audio,
+reached WER 1.0217 on the same clips, so with limited labelled data and compute the pre-trained route was far ahead. Next steps: fine-tune on AfriSpeech clinical speech, add spoken-command
 rules, and test on a larger set covering more accents.
 
 ## References
@@ -476,7 +491,9 @@ Paul J. Werbos. 1990. Backpropagation through time: What it does and how to do i
 | 43.9 s run time; 0.18 × real time = 43.9 / 239.0 | evidence/s1-whisper-small-d1.log.txt + the line above |
 | 0.2755 and 0.2090 diagnostics; 14 artefacts | evidence/s1-whisper-small-d1.sensitivity.txt |
 | per-clip spread, 24/99, 0.2500, median 0.2679 | evidence/s1-whisper-small-d1.per-clip.txt (new, experiments/per_clip_spread.py) |
-| error examples (suppository, lube, matters, actual ventricular, tumor, acute MI) | evidence/s1-whisper-small-d1.csv |
+| error examples (suppository, matters, actual ventricular, tumor, acute MI) | evidence/s1-whisper-small-d1.csv, evidence/s1-ear-check.txt |
+| RNN WER 1.0217, 23 words right, examples, data mix, loss and validation WER, 7.3 min, T4 | evidence/s1-rnn-d1.* , experiments/log.md |
+| dataset licence | evidence/DATA-LICENCE.md |
 | jiwer 2,000 pairs, 0 differences | evidence/e1-wer-pytest.txt, ADR-3 |
 | 51 passed, 1 skipped | evidence/m3-demo-pytest.txt |
 | 4.33 M parameters; smoke test | evidence/s1-rnn-smoke.txt (PR #20, not yet merged) |
@@ -488,7 +505,7 @@ Paul J. Werbos. 1990. Backpropagation through time: What it does and how to do i
 | Table 2 numbers, 244M | ADR-1 (Table 4 read by web fetch; check in the PDF) |
 
 ## Must do before the PDF
-1. Fill every **[TBD]**: RNN row and sentences (Perfect/Opei), junk-clip decision (issue 4), licence (issue 11).
+1. [TBD] gaps filled 2026-12-05 (RNN result, junk clip, licence). Team to confirm ADR-6.
 2. **[CHECK]** Table 1 numbers, the Karita "13 of 15", Whisper "680,000 hours" and "55%" against the papers;
    Jurafsky and Martin chapter/section numbers against the current SLP3 draft (chapter numbers change between
    drafts). These came from the PDF draft; nobody on the team has recorded reading them.

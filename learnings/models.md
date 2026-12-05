@@ -58,6 +58,14 @@ The model is not broken; the *score* does not transfer. From AfriSpeech-200 Tabl
 - What went wrong: the first real-data run died on a network timeout, so downloads now retry.
 - NOT tested: GPU, the Colab notebook, a full training run, the RNN on the 20 test clips.
 
+## S1 result: our RNN versus Whisper (run s1-rnn-d1, 2026-12-05)
+- Our RNN: **WER 1.0217**; whisper-small: **0.3065**; same 20 clips and WER code.
+- RNN training: 1,900 clips, 30 epochs, 7.3 min of epochs on a Tesla T4. Train loss 3.91 -> 0.97; validation WER
+  stayed near 1 (best 0.9435).
+- Safe claim: "our small RNN, trained briefly from scratch on about 5 hours, produced no usable transcript".
+  Unsafe claim: "RNNs cannot do this".
+- Not tested: more epochs or data, tuning, other seeds, a language model, same-accent training data.
+
 ## How to check it
 - Open the AfriSpeech-200 paper (arXiv 2310.00274), Table 4, and compare the numbers quoted in ADR-1.
 - Open the whisper-small model card and find the size table and the "up to 30s" sentence.
