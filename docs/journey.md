@@ -149,3 +149,7 @@ its error on unseen clips barely moved. Perfect listened to four clips: two of W
 one ("loop" or "lube") we could not tell by ear, so we stopped counting it as proof. The official dataset turned out
 to carry a non-commercial licence, which we now state next to the transcripts. Lesson: a very bad result is still a
 result, as long as we say exactly what it is a result about.
+
+### 2026-12-05 · Opei (Evaluation, covering Demo) · Slides in the repo
+The 10-minute talk deck is now in slides/, so the whole team presents from the same file and the GitHub link on
+slide 1 can be checked against the brief. Uploading it to Canvas is still a separate step.
