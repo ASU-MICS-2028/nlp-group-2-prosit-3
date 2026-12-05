@@ -1,0 +1,13 @@
+Dataset: evie-8/afrispeech-200. Script: src/manifest/dev_train_duplicates.py
+
+dev clips: 3227; train clips: 57819
+dev audio_ids also in train: 73
+  same recording (path + transcript + duration): 73
+  same speaker_id: 0
+  accent label differs: 69
+  domain label differs: 0
+  in the D1 test set (evidence/d1-manifest.csv): 1 ['de0b1ee6...']
+most common accent relabels (dev -> train): igbo -> yoruba: 4, setswana -> swahili: 3, setswana -> kiswahili: 3, siswati -> swahili: 3, zulu -> swahili: 3
+
+Audio bytes check for duplicates in the D1 test set (SHA-256, first 16 hex):
+  de0b1ee6...: dev 8fb1f32f284a755b  train 8fb1f32f284a755b  -> identical
