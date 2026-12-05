@@ -15,3 +15,4 @@
 | 2026-12-01 | Perfect (covering Elise) | D1: wrote src/manifest/make_manifest.py + tests, built 20-clip manifest, checked speakers and transcript artefacts | Claude Code | TBD: Elise reviews selection rule and artefact list |
 | 2026-12-03 | Elise | D1 review: independent selection script (branch d1-subset-manifest, not merged), comparison with Perfect's manifest, review notes | Claude Code | Elise ran the export and selection herself; same 20 ids as evidence/d1-manifest.csv. TBD: read src/manifest/make_manifest.py line by line |
 | 2026-12-04 | Nana | R1 integrator check of M2/D1/S1 results evidence (WER recomputed from CSVs) | Claude Code | TBD: re-run `python -m evaluation.wer evidence/s1-whisper-small-d1.csv`; read issues 1-11 against the CSV |
+| 2026-12-05 | Opei | M3: demo accepts MP3/M4A/OGG/FLAC/WEBM via ffmpeg fallback in src/demo/audio_checks.py + 9 tests | Claude Code | TBD: upload a real phone voice note in Colab and check the converted note appears |

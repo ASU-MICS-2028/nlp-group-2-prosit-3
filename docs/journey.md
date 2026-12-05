@@ -126,3 +126,11 @@ Elise asked me to review her D1 check. She wrote her own script and got the same
 Perfect's. I confirmed the file fingerprint and the clip list myself, approved her PR and merged it, so the test set is
 now officially reviewed. What I learned: matching numbers is the easy part. The hard part is making sure a sentence in
 the report claims no more than those numbers can carry.
+
+### 2026-12-05 · Opei (Evaluation, covering Demo) · Demo accepts phone and browser audio formats
+When I tried the demo with my own recordings, only some files worked. The reason was simple: the input checks read
+audio with soundfile, which knows WAV, FLAC, OGG and MP3 but not M4A (phone voice notes) or WEBM (browser recordings).
+We now try soundfile first and, only if it fails, let ffmpeg convert the file to WAV, then run exactly the same checks
+as before. The page says when a file was converted, and if ffmpeg is missing it says that instead of a vague error.
+What I learned: a "format" is really two things, the container (.m4a) and the codec inside it (AAC), and one free
+tool, ffmpeg, handles nearly all of them.
