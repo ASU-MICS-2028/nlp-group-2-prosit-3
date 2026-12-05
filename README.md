@@ -8,7 +8,7 @@ We ask whether RNNs (the consultant's advice) are the right tool for AfriSpeech-
 - **Start here:** [knowledge/understanding.md](knowledge/understanding.md) explains the ask and the mental model.
 - **How to run:**
   - Tests: `pip install -r requirements.txt` then `pytest`
-  - Demo page: `pip install -r requirements-model.txt`, then from `src/`: `DEMO_MODEL=openai/whisper-small python -m demo.app` (`DEMO_MODEL=stub` needs no download)
+  - Demo page: `pip install -r requirements-model.txt`, then from `src/`: `DEMO_MODEL=openai/whisper-small python -m demo.app` (`DEMO_MODEL=stub` needs no download). Accepts WAV, FLAC, MP3, OGG; M4A, AAC and WEBM also need the `ffmpeg` program (already on Colab).
   - Score a model on clips: `python -m evaluation.run_eval manifest.csv --model openai/whisper-small --out evidence/<run-name> --by accent` (manifest columns: `id, audio_path, reference, accent, domain`)
 
 Current stage → see [PLAN.md](PLAN.md)

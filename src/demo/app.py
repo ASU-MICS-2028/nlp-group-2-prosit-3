@@ -13,6 +13,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from pathlib import Path
 
+from demo.audio_checks import SUPPORTED_FORMATS
 from demo.pipeline import Transcriber, transcribe_file
 from demo.whisper_model import make_transcriber
 
@@ -40,7 +41,7 @@ def build_app(model: Transcriber):
 
     with gr.Blocks(title=TITLE) as app:
         gr.Markdown(f"# {TITLE}\n\n{INTRO}")
-        audio = gr.Audio(sources=["upload", "microphone"], type="filepath", label="Dictation")
+        audio = gr.Audio(sources=["upload", "microphone"], type="filepath", label=f"Dictation ({SUPPORTED_FORMATS})")
         button = gr.Button("Transcribe", variant="primary")
         transcript = gr.Textbox(label="Draft transcript", lines=6)
         status = gr.Textbox(label="Status")

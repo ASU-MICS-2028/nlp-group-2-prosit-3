@@ -13,6 +13,12 @@ Owner: Nana (Opei covering from 1 Dec, Nana's laptop is broken)   Backup: Opei
     `(samples, sample_rate) -> text` shape as the stub, so nothing else changes. Pick the model with `DEMO_MODEL`.
   - `src/evaluation/run_eval.py`: runs any model over a manifest of clips and scores it with our WER code (for M2, S1, C1).
 
+- **More audio formats (Opei, 5 Dec):** the page only accepted what soundfile reads (WAV, FLAC, OGG, MP3), so a
+  phone voice note (M4A/AAC) or a browser recording (WEBM) failed. Now `read_audio` tries soundfile first and, if it
+  cannot read the file, converts it to WAV with the **ffmpeg** program, then runs the same checks as before
+  (mono, 16 kHz, length, silence). A note on the page says the file was converted. If ffmpeg is missing, the
+  message says so instead of a vague "could not read". Colab already has ffmpeg; on Windows/Mac install it once.
+
 ## How to check it
 ```
 pip install -r requirements.txt && pytest                       # tests, no model download
@@ -27,6 +33,8 @@ Screenshot with the stub model: `evidence/m3-demo-stub-screenshot.png`.
 - Stub model: a fake model that returns a fixed text, so the page can be built before the real model exists.
 - Zero-shot: using a pretrained model as it is, with no training on our data.
 - Chunking: Whisper reads 30-second windows, so longer audio is cut into 30 s pieces and the texts are joined.
+- ffmpeg: a free command-line program that converts between almost all audio and video formats.
+- Codec / container: the codec is how the sound is compressed (AAC, Opus, MP3); the container is the file wrapper (.m4a, .webm).
 - Sample rate: how many numbers per second describe the sound; Whisper expects 16,000.
 
 ## Viva questions (optional, see PR #5)
@@ -41,6 +49,8 @@ Screenshot with the stub model: `evidence/m3-demo-stub-screenshot.png`.
 - The real model ran once (1 Dec, Colab, whisper-small, one self-recorded clinical note): WER 0.256 (10/39) with ADR-3 rules;
   numbers right but "three days" heard as "few days". See evidence/m3-whisper-small-colab-run1.txt. Only ONE clip and ONE speaker,
   so this proves the pipeline works, not how good the model is. The automated tests still use a fake pipeline.
+- Formats were tested with tones made by ffmpeg (MP3, OGG, FLAC, M4A, WEBM), not with a real iPhone or WhatsApp
+  voice note, and not on Windows. AMR (old Android recorders) should work through ffmpeg but has no test.
 - Microphone recording was not tried (upload only, in a headless browser).
 - Speed on CPU and memory use of whisper-small are unknown (ADR-1 "not verified").
 - No deployment (C3).
