@@ -19,20 +19,23 @@ Owner: Nana (Opei covering from 1 Dec, Nana's laptop is broken)   Backup: Opei
   (mono, 16 kHz, length, silence). A note on the page says the file was converted. If ffmpeg is missing, the
   message says so instead of a vague "could not read". Colab already has ffmpeg; on Windows/Mac install it once.
 - **Long recordings (Opei, 5 Dec):** the limit was 60 seconds, so a 41-minute recording was refused. The limit is now
-  60 minutes (change it with `DEMO_MAX_MINUTES`). Length does not change accuracy because Whisper already reads the
-  audio 30 s at a time (`CHUNK_SECONDS`); it only costs time and memory. Measured here with the stub model: a 41 min
+  60 minutes (change it with `DEMO_MAX_MINUTES`). Whisper reads the audio 30 s at a time
+  (`CHUNK_SECONDS`), so length mainly costs time and memory. Accuracy on recordings over 30 s is **not tested**: all
+  20 test clips are under 30 s, and a word cut at a 30 s boundary can be lost or repeated. Measured here with the stub model: a 41 min
   stereo 44.1 kHz M4A took 11 s to convert and check and used about 1.7 GB of memory at peak (Colab has about 12 GB).
   Above 5 minutes the page warns that it will take a while. Use a GPU runtime in Colab for long files.
+
 ## Input checks in detail (#2, Nana)
 - `src/demo/audio_checks.py`: every recording goes through `load_and_check` before the model. In order, cheapest first:
-  file given and not 0 bytes -> readable as audio -> has frames -> under 60 s -> mixed to mono -> not silent ->
+  file given and not 0 bytes -> readable as audio -> has frames -> under the length limit (60 min by default, `DEMO_MAX_MINUTES`; 60 s before #25) -> mixed to mono -> not silent ->
   resampled to 16 kHz. Fixes (mono, resampling) add a note for the doctor; upsampling (e.g. 8 kHz phone audio) adds a
   "lower accuracy" warning. Unusable input stops with a plain message (`AudioError`).
 - `src/demo/stub_model.py`: a fake model with the shape the real one must keep: `(samples, sample_rate) -> text`.
 - `src/demo/pipeline.py`: `transcribe_file` = input checks -> model -> output checks. It never crashes: bad audio,
   empty/None transcript, a model bug or out-of-memory all come back as a `DemoResult` with `ok=False` and a message.
   Every good transcript carries a "DRAFT, a clinician must check it" warning.
-- Settings that are our choices, not facts (constants at the top of `audio_checks.py`): 60 s limit, silence threshold
+- Settings that are our choices, not facts (constants at the top of `audio_checks.py`): length limit
+  (`DEFAULT_MAX_MINUTES` = 60 min, was 60 s before #25), silence threshold
   (RMS 0.001), 16 kHz target.
 - Tests for these two files: `tests/test_audio_checks.py tests/test_pipeline.py`, 19 passed on 2026-11-24 (commit
   97b76b1, synthetic audio only): `evidence/m3-audio-checks-pytest.txt`.
