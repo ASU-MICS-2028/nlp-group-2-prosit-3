@@ -8,7 +8,7 @@ import pytest
 import soundfile as sf
 
 from demo import audio_checks
-from demo.audio_checks import MAX_SECONDS, TARGET_SAMPLE_RATE, AudioError, load_and_check
+from demo.audio_checks import TARGET_SAMPLE_RATE, AudioError, describe, load_and_check, max_seconds
 
 
 def tone(seconds: float, sample_rate: int, channels: int = 1, loudness: float = 0.3) -> np.ndarray:
@@ -85,10 +85,35 @@ def test_valid_header_but_no_frames(tmp_path):
         load_and_check(path)
 
 
-def test_too_long(tmp_path):
-    path = write_wav(tmp_path, tone(MAX_SECONDS + 1, 8_000), 8_000)
-    with pytest.raises(AudioError, match="limit"):
+def test_too_long(tmp_path, monkeypatch):
+    monkeypatch.setenv("DEMO_MAX_MINUTES", "1")  # a 1-minute limit keeps the test audio small
+    path = write_wav(tmp_path, tone(61, 8_000), 8_000)
+    with pytest.raises(AudioError, match="61 s long; the limit is 60 s"):
         load_and_check(path)
+
+
+def test_default_limit_is_60_minutes(monkeypatch):
+    monkeypatch.delenv("DEMO_MAX_MINUTES", raising=False)
+    assert max_seconds() == 3600
+
+
+@pytest.mark.parametrize("bad", ["abc", "0", "-5"])
+def test_bad_limit_setting_falls_back_to_default(monkeypatch, bad):
+    monkeypatch.setenv("DEMO_MAX_MINUTES", bad)
+    assert max_seconds() == 3600
+
+
+def test_describe_lengths():
+    assert describe(45) == "45 s"
+    assert describe(41 * 60 + 8) == "41 min 08 s"  # the 41-minute recording from the Colab test
+
+
+def test_long_recording_gets_a_note_and_is_kept(tmp_path, monkeypatch):
+    monkeypatch.setattr(audio_checks, "LONG_SECONDS", 2)  # pretend "long" starts at 2 s
+    path = write_wav(tmp_path, tone(3.0, 16_000), 16_000)
+    result = load_and_check(path)
+    assert result.samples.shape == (48_000,)  # nothing cut off
+    assert "Long recording (3 s)" in result.notes[0]
 
 
 def test_silent(tmp_path):
@@ -135,8 +160,9 @@ def test_common_formats_become_16k_mono(tmp_path, suffix, codec_args, needs_conv
 
 
 @needs_ffmpeg
-def test_long_m4a_is_still_rejected(tmp_path):
-    wav = write_wav(tmp_path, tone(MAX_SECONDS + 5, 16_000), 16_000, name="long.wav")
+def test_long_m4a_is_still_rejected(tmp_path, monkeypatch):
+    monkeypatch.setenv("DEMO_MAX_MINUTES", "1")
+    wav = write_wav(tmp_path, tone(65, 16_000), 16_000, name="long.wav")
     m4a = tmp_path / "long.m4a"
     subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", str(wav), "-c:a", "aac", str(m4a)], check=True)
     with pytest.raises(AudioError, match="longer than 60 s; the limit is 60 s"):  # not "61 s": ffmpeg stopped at 61 s

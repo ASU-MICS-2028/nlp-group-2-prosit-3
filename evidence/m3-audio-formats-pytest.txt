@@ -43,3 +43,13 @@ $ pytest -q tests/test_app.py   (with gradio 6.31.0 installed)
 
 $ pytest -q   (whole suite, gradio not installed)
 82 passed, 2 skipped in 2.04s (after review fix: long converted clips say "longer than 60 s")
+
+## Update: long recordings (5 Dec)
+$ pytest -q   (whole suite, gradio not installed)
+88 passed, 2 skipped in 2.30s
+$ pytest -q tests/test_app.py   (gradio 6.31.0 installed)
+5 passed in 2.20s
+
+Manual: 41 min 08 s stereo 44.1 kHz AAC tone (.m4a, made with ffmpeg) through make_handler with the stub model:
+  transcript for 2468.0 s of audio; notes: converted with ffmpeg, long-recording warning, 2 channels -> mono, 44100 -> 16000 Hz
+  11.0 s wall time, 1692 MB peak memory (this cloud machine, CPU only). Real model time NOT measured.

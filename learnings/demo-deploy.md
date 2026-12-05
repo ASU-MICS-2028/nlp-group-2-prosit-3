@@ -18,6 +18,11 @@ Owner: Nana (Opei covering from 1 Dec, Nana's laptop is broken)   Backup: Opei
   cannot read the file, converts it to WAV with the **ffmpeg** program, then runs the same checks as before
   (mono, 16 kHz, length, silence). A note on the page says the file was converted. If ffmpeg is missing, the
   message says so instead of a vague "could not read". Colab already has ffmpeg; on Windows/Mac install it once.
+- **Long recordings (Opei, 5 Dec):** the limit was 60 seconds, so a 41-minute recording was refused. The limit is now
+  60 minutes (change it with `DEMO_MAX_MINUTES`). Length does not change accuracy because Whisper already reads the
+  audio 30 s at a time (`CHUNK_SECONDS`); it only costs time and memory. Measured here with the stub model: a 41 min
+  stereo 44.1 kHz M4A took 11 s to convert and check and used about 1.7 GB of memory at peak (Colab has about 12 GB).
+  Above 5 minutes the page warns that it will take a while. Use a GPU runtime in Colab for long files.
 
 ## How to check it
 ```
@@ -51,6 +56,7 @@ Screenshot with the stub model: `evidence/m3-demo-stub-screenshot.png`.
   so this proves the pipeline works, not how good the model is. The automated tests still use a fake pipeline.
 - Formats were tested with tones made by ffmpeg (MP3, OGG, FLAC, M4A, WEBM), not with a real iPhone or WhatsApp
   voice note, and not on Windows. AMR (old Android recorders) should work through ffmpeg but has no test.
+- How long whisper-small takes on a 41-minute recording in Colab (GPU or CPU) has not been measured yet.
 - Microphone recording was not tried (upload only, in a headless browser).
 - Speed on CPU and memory use of whisper-small are unknown (ADR-1 "not verified").
 - No deployment (C3).
