@@ -117,7 +117,7 @@ def read_audio(path: Path, notes: list[str] | None = None) -> tuple[np.ndarray, 
                 ) from err
         if samples.shape[0] > max_seconds() * sample_rate:  # -t cut it 1 s past the limit: true length unknown
             raise AudioError(
-                f"The recording is longer than {describe(max_seconds())}; the limit is {describe(max_seconds())}. "
+                f"The recording is longer than the {describe(max_seconds())} limit. "
                 "Please split it into shorter parts."
             )
         kind = path.suffix.lstrip(".").upper() or "this"

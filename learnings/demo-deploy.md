@@ -24,6 +24,9 @@ Owner: Nana (Opei covering from 1 Dec, Nana's laptop is broken)   Backup: Opei
   20 test clips are under 30 s, and a word cut at a 30 s boundary can be lost or repeated. Measured here with the stub model: a 41 min
   stereo 44.1 kHz M4A took 11 s to convert and check and used about 1.7 GB of memory at peak (Colab has about 12 GB).
   Above 5 minutes the page warns that it will take a while. Use a GPU runtime in Colab for long files.
+  Real model on long audio (5 Dec, Opei, Colab T4, whisper-small): a 41 min 09 s lecture recording (M4A, 48 kHz)
+  was converted, checked and fully transcribed on the demo page. Its accuracy was not scored (no reference text)
+  and the time was not recorded. The recording is not in the repo (not ours to publish).
 
 ## Input checks in detail (#2, Nana)
 - `src/demo/audio_checks.py`: every recording goes through `load_and_check` before the model. In order, cheapest first:
@@ -79,7 +82,7 @@ Screenshot with the stub model: `evidence/m3-demo-stub-screenshot.png`.
   so this proves the pipeline works, not how good the model is. The automated tests still use a fake pipeline.
 - Formats were tested with tones made by ffmpeg (MP3, OGG, FLAC, M4A, WEBM), not with a real iPhone or WhatsApp
   voice note, and not on Windows. AMR (old Android recorders) should work through ffmpeg but has no test.
-- How long whisper-small takes on a 41-minute recording in Colab (GPU or CPU) has not been measured yet.
+- How long whisper-small takes on a 41-minute recording (it did finish on a Colab T4), and on a CPU, has not been measured.
 - Microphone recording was not tried (upload only, in a headless browser).
 - Speed on CPU and memory use of whisper-small are unknown (ADR-1 "not verified").
 - No deployment (C3).

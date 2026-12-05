@@ -165,7 +165,7 @@ def test_long_m4a_is_still_rejected(tmp_path, monkeypatch):
     wav = write_wav(tmp_path, tone(65, 16_000), 16_000, name="long.wav")
     m4a = tmp_path / "long.m4a"
     subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", str(wav), "-c:a", "aac", str(m4a)], check=True)
-    with pytest.raises(AudioError, match="longer than 60 s; the limit is 60 s"):  # not "61 s": ffmpeg stopped at 61 s
+    with pytest.raises(AudioError, match="longer than the 60 s limit"):  # not "61 s": ffmpeg stopped at 61 s
         load_and_check(m4a)
 
 
