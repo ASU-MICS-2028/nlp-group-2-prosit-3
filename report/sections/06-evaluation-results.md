@@ -19,7 +19,7 @@ Tables 6.1 and 6.2 and the examples in 6.3 come from `python -m evaluation.repor
 - 52 of the 99 errors are insertions, mostly spoken punctuation ("full stop", "comma"): dropping only those two gives
   0.2755 (evidence/s1-whisper-small-d1.sensitivity.txt, diagnostic, not the headline).
 - Worst clip holds 24 of 99 errors; without it WER is 0.2500 (evidence/s1-whisper-small-d1.per-clip.txt, PR #23).
-- Clinical meaning errors: "suppository" -> "supervisory", "loop diuretic" -> "lube diuretic" (evidence/s1-whisper-small-d1.csv).
+- Clinical meaning errors: "suppository" -> "supervisory", "loop diuretic" (unconfirmed by ear, evidence/s1-ear-check.txt) -> "lube diuretic" (evidence/s1-whisper-small-d1.csv).
 
 ## 6.4 Negative results
 - TBD (report them; e.g. if the small RNN scores badly)

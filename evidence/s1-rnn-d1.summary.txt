@@ -1,0 +1,7 @@
+model: rnn:/content/drive/MyDrive/ayamra-s1/run1/rnn_last.pt   manifest: data/d1/manifest.csv   seconds: 4.8
+python 3.13.16 on Linux-6.6.159+-x86_64-with-glibc2.39 (x86_64)
+clips: 20   failed input/model checks: 0
+
+group | N | S | D | I | WER
+---|---|---|---|---|---
+ALL | 323 | 272 | 28 | 30 | 1.0217

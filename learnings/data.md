@@ -34,6 +34,28 @@ In the Hugging Face viewer, each row pairs a recording with a reference transcri
 - Open question for the team: `evidence/d1-manifest.csv` holds the reference transcripts in a public repo.
   Check the dataset licence on the card before the final repo check (unverified).
 
+### Dev/train duplicates (D2, Elise, 2026-12-05)
+- Question: Perfect's ADR-5 check (`evidence/adr5-train-check.txt`) found 1 D1 test clip id inside `train`. How many
+  dev clips are in train in total, and are they really the same recording?
+- Script: `src/manifest/dev_train_duplicates.py` (6 tests). Evidence: `evidence/dev-train-duplicates.txt` and
+  `evidence/dev-train-duplicates.csv` (73 rows, ids and labels only, no transcripts).
+- Result: **73 dev clips are also in train.** All 73 have the same path, transcript and duration; for the one D1
+  test clip (`de0b1ee6...`) the audio bytes are identical (same SHA-256). So they are the same recordings.
+- But the labels differ: **0 of 73 keep the same `speaker_id`**, and **69 of 73 get a different accent**
+  (e.g. setswana in dev, swahili in train). Domain labels match.
+- What it means:
+  - "No test speaker appears in train" (checked by `speaker_id`) is true but NOT proof that the splits are clean:
+    relabelled copies hide from a speaker check. Only comparing content (path, then audio bytes) finds them.
+  - S1: Perfect's training code already excludes the test ids and test transcripts, so the RNN cannot train on
+    `de0b1ee6`. whisper-small is not trained on this data, so its WER is unaffected.
+  - C1 wider test set (from `dev`): must exclude all 73 ids, or the RNN may be scored on clips it trained on.
+  - Report limits: duplicated clips across splits with inconsistent accent labels also make per-accent results
+    less trustworthy.
+- Agreement: my train-size and speaker numbers (611 clinical Setswana clips, 1.78 h; 0 test speakers in train)
+  matched Perfect's ADR-5 check exactly, so I did not commit a second copy of that check.
+- Not checked: audio bytes of the other 72 duplicates (same path + transcript + duration only); why the dataset
+  has these duplicates (we did not find an explanation on the card; unverified).
+
 ## How to check it
 
 Open the viewer, select `dev`, and find the clinical Setswana row whose transcript starts with “rickets in growing children.” Play its audio and read the `transcript` column.
@@ -46,6 +68,9 @@ Open the viewer, select `dev`, and find the clinical Setswana row whose transcri
 - Seed — a fixed number that makes a "random" choice repeatable: same seed, same 20 clips on any machine.
 - Parquet — a column-based file format: you can read just the text columns without downloading the audio.
 - Text-extraction artefact — a mistake in the reference text itself (e.g. two words glued together), not in the speech.
+
+- Duplicate across splits: the same recording stored in two splits (here dev and train), often with different labels.
+- Data leakage: test information reaching training, so the score looks better than the model really is.
 
 ## Viva questions
 

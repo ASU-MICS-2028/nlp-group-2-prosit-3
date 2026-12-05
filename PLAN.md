@@ -31,12 +31,13 @@ Rotation rule: everyone runs the whole pipeline once on 10 clips and writes one 
 | M0 | Decision spike (2 h max): model, subset, WER method, demo tool | all | none | 4 ADRs in docs/decisions.md | doing |
 | M1 | Report answers Q1-Q3 with citations | Q1 Perfect, Q2 Opei, Q3 Elise | none (write skeleton day 1) | outline slots filled, every claim cited | doing (Q1 AI draft: report/sections/02-q1-rnns.md; Q3 full draft by Elise 2026-12-05: report/sections/04-q3-recommendation.md, copied into full-draft.md A.4; open checks listed in its Notes) |
 | D1 | Subset loader + manifest script (no audio committed) | Perfect (covering for Elise, 1 Dec; Elise reviews) | M0 | script reproduces the subset from a seed | done, reviewed by Elise 2026-12-03 (same 20 clips from an independent script: evidence/d1-independent-check.txt; src/manifest/make_manifest.py; 146 eligible, 20 chosen with seed 42, 4 speakers; reference artefacts found, see learnings/data.md; evidence/d1-manifest-build.txt) |
+| D2 | Dev/train duplicate check (same recording in both splits) | Elise | D1 | count, proof (path + transcript + duration; audio hash for test clips), ids list for C1/S1 | done (73 dev clips also in train, relabelled: 0 same speaker_id, 69 different accent; 1 is D1 test clip de0b1ee6, audio identical; evidence/dev-train-duplicates.txt, .csv) |
 | E1 | WER function + pytest, works on a fake CSV | Opei | none | tests pass on the worked example in knowledge/understanding.md | done (branch e1-wer; evidence/e1-wer-pytest.txt) |
 | M2 | One real AfriSpeech clip transcribed, WER measured | Perfect | M0, D1 (fallback: any public sample clip) | row in experiments/log.md + file in evidence/ | done (m2-pilot-1/-2: WER 0.600 on 1 pilot clip; workflow check only) |
 | M3 | Small demo (audio in, text out) | Opei (for Nana) | M2 (fallback: stub model) | demo runs; bad-audio and empty-transcript cases handled | doing (input checks + stub merged in #2; Gradio page + Whisper adapter in #9; whisper-small ran end to end in Colab on 1 self-recorded clip, evidence/m3-whisper-small-colab-run1.txt; accepts MP3/M4A/OGG/FLAC/WEBM via ffmpeg and recordings up to 60 min, evidence/m3-audio-formats-pytest.txt) |
 | R1 | Report assembly: section skeletons, integrator checks (every claim vs evidence), intro + conclusion | Nana (Elise checks Nana's sections) | none | every section file exists; every section has a row in report/integrator-checks.md with all issues fixed | doing (skeletons in report/sections/; Q1 checked 2026-12-01: 9 issues sent to Perfect; M2/D1/S1 results evidence checked 2026-12-04: WERs reproduced, 11 issues in report/integrator-checks.md; D1 review PR #17 approved; full report draft Section A + B in report/full-draft.md, 2026-12-04, AI draft, RNN row and 3 decisions TBD) |
 | M4 | Q4 section: can we build it | Opei (for Nana) | M2, M3 | written with evidence links | todo |
-| S1 | Small RNN/CTC baseline vs pretrained transformer, SAME subset, split, metric | Perfect + Opei | D1, M2, E1 | both rows in experiments/log.md, hardware and seed noted | doing (whisper-small row done: s1-whisper-d1, WER 0.3065 on 20 clips; RNN code ready (ADR-5), laptop smoke test passed: evidence/s1-rnn-smoke.txt; RNN row TBD until the Colab run) |
+| S1 | Small RNN/CTC baseline vs pretrained transformer, SAME subset, split, metric | Perfect + Opei | D1, M2, E1 | done (whisper-small s1-whisper-d1 WER 0.3065; our RNN s1-rnn-d1 WER 1.0217; same 20 clips, hardware and seed in experiments/log.md) |
 
 ## Should
 | ID | Task | Owner | Blocked-by | Done-when | Status |
@@ -53,7 +54,7 @@ Rotation rule: everyone runs the whole pipeline once on 10 clips and writes one 
 | Item | Owner | Proof file | Status |
 |---|---|---|---|
 | Code on GitHub | Elise | repo URL in README | todo |
-| GitHub link on page 1 of slides | Nana | slides file | todo |
+| GitHub link on page 1 of slides | Nana | slides/Prosit3_Group2_Presentation.pptx (slide 1) | done (deck added 5 Dec by Opei, covering Nana) |
 | GitHub link on page 1 of report | Nana | report PDF | todo |
 | Report under 10 pages, ACL-style (PDF: "similar to ACL or other NLP publications"; we use the official ACL template) | Nana | report PDF | todo |
 | Report content: answers Q1-Q4 with a scholarly case (rubric: Section A 20%) | all, split per outline | report/outline.md | todo |

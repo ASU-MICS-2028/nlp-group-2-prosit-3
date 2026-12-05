@@ -155,3 +155,12 @@ before D1 is marked done.
   - Excluded from training: test `audio_id`s and test transcripts (evidence/adr5-train-check.txt found 1 test id in
     `train`, 0 of the 4 test speakers). Clips under 1 s or over 20 s are skipped.
   - 100 of the 2,000 clips are held out from training to watch progress. Defaults: 30 epochs, batch 16, lr 3e-4.
+
+### ADR-6: keep the junk-text clip in the D1 test set
+- Status: proposed (Perfect, 2026-12-05; team to confirm)
+- Date: 2026-12-05
+- Chose: keep the clip whose reference is "Com pdf products 1302946g." in the 20-clip test set.
+- Why: the speaker really reads that text (evidence/s1-ear-check.txt); dropping a clip after seeing scores would
+  risk choosing results; both models are scored on it equally.
+- Gave up: a test set made only of clinical sentences.
+- Options considered (cost, risk): drop it and re-score (cheap; looks like picking results); keep and disclose (chosen).

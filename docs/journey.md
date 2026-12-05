@@ -141,3 +141,15 @@ We now try soundfile first and, only if it fails, let ffmpeg convert the file to
 as before. The page says when a file was converted, and if ffmpeg is missing it says that instead of a vague error.
 What I learned: a "format" is really two things, the container (.m4a) and the codec inside it (AAC), and one free
 tool, ffmpeg, handles nearly all of them.
+
+### 2026-12-05 · Perfect (Models) · The RNN's answer
+We ran our small RNN on Colab and tested it on the same 20 clips as Whisper. It got more things wrong than there are
+words: no transcript was usable, although some words sounded right on the page. Its practice error kept falling while
+its error on unseen clips barely moved. Perfect listened to four clips: two of Whisper's medical mistakes were real,
+one ("loop" or "lube") we could not tell by ear, so we stopped counting it as proof. The official dataset turned out
+to carry a non-commercial licence, which we now state next to the transcripts. Lesson: a very bad result is still a
+result, as long as we say exactly what it is a result about.
+
+### 2026-12-05 · Opei (Evaluation, covering Demo) · Slides in the repo
+The 10-minute talk deck is now in slides/, so the whole team presents from the same file and the GitHub link on
+slide 1 can be checked against the brief. Uploading it to Canvas is still a separate step.
