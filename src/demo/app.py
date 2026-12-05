@@ -13,12 +13,14 @@ from __future__ import annotations
 from collections.abc import Callable
 from pathlib import Path
 
+from demo.audio_checks import SUPPORTED_FORMATS, describe, max_seconds
 from demo.pipeline import Transcriber, transcribe_file
 from demo.whisper_model import make_transcriber
 
 TITLE = "Ayamra dictation demo (prototype, not for patient records)"
 INTRO = (
-    "Upload or record a short note (under 60 seconds). The machine transcript is a DRAFT: "
+    f"Upload or record a note (up to {describe(max_seconds())}; long recordings take a few minutes). "
+    "The machine transcript is a DRAFT: "
     "a clinician must check every word. Do not use real patient details in this prototype."
 )
 
@@ -40,7 +42,7 @@ def build_app(model: Transcriber):
 
     with gr.Blocks(title=TITLE) as app:
         gr.Markdown(f"# {TITLE}\n\n{INTRO}")
-        audio = gr.Audio(sources=["upload", "microphone"], type="filepath", label="Dictation")
+        audio = gr.Audio(sources=["upload", "microphone"], type="filepath", label=f"Dictation ({SUPPORTED_FORMATS})")
         button = gr.Button("Transcribe", variant="primary")
         transcript = gr.Textbox(label="Draft transcript", lines=6)
         status = gr.Textbox(label="Status")

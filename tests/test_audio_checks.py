@@ -1,10 +1,14 @@
 """One test per input case in the M3 design. Test audio is generated here, never committed."""
 
+import shutil
+import subprocess
+
 import numpy as np
 import pytest
 import soundfile as sf
 
-from demo.audio_checks import MAX_SECONDS, TARGET_SAMPLE_RATE, AudioError, load_and_check
+from demo import audio_checks
+from demo.audio_checks import TARGET_SAMPLE_RATE, AudioError, describe, load_and_check, max_seconds
 
 
 def tone(seconds: float, sample_rate: int, channels: int = 1, loudness: float = 0.3) -> np.ndarray:
@@ -81,13 +85,114 @@ def test_valid_header_but_no_frames(tmp_path):
         load_and_check(path)
 
 
-def test_too_long(tmp_path):
-    path = write_wav(tmp_path, tone(MAX_SECONDS + 1, 8_000), 8_000)
-    with pytest.raises(AudioError, match="limit"):
+def test_too_long(tmp_path, monkeypatch):
+    monkeypatch.setenv("DEMO_MAX_MINUTES", "1")  # a 1-minute limit keeps the test audio small
+    path = write_wav(tmp_path, tone(61, 8_000), 8_000)
+    with pytest.raises(AudioError, match="61 s long; the limit is 60 s"):
         load_and_check(path)
+
+
+def test_default_limit_is_60_minutes(monkeypatch):
+    monkeypatch.delenv("DEMO_MAX_MINUTES", raising=False)
+    assert max_seconds() == 3600
+
+
+@pytest.mark.parametrize("bad", ["abc", "0", "-5"])
+def test_bad_limit_setting_falls_back_to_default(monkeypatch, bad):
+    monkeypatch.setenv("DEMO_MAX_MINUTES", bad)
+    assert max_seconds() == 3600
+
+
+def test_describe_lengths():
+    assert describe(45) == "45 s"
+    assert describe(41 * 60 + 8) == "41 min 08 s"  # the 41-minute recording from the Colab test
+
+
+def test_long_recording_gets_a_note_and_is_kept(tmp_path, monkeypatch):
+    monkeypatch.setattr(audio_checks, "LONG_SECONDS", 2)  # pretend "long" starts at 2 s
+    path = write_wav(tmp_path, tone(3.0, 16_000), 16_000)
+    result = load_and_check(path)
+    assert result.samples.shape == (48_000,)  # nothing cut off
+    assert "Long recording (3 s)" in result.notes[0]
 
 
 def test_silent(tmp_path):
     path = write_wav(tmp_path, np.zeros((16_000, 1), dtype=np.float32), 16_000)
     with pytest.raises(AudioError, match="No sound"):
+        load_and_check(path)
+
+
+# --- Other file formats (phone M4A, browser WEBM, MP3, OGG). Made with ffmpeg here, never committed. ---
+needs_ffmpeg = pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg is not installed")
+
+
+def encode(tmp_path, suffix: str, codec_args: list[str], sample_rate: int = 44_100, channels: int = 2):
+    """Write a 2 s tone as WAV, then let ffmpeg turn it into another format."""
+    wav = write_wav(tmp_path, tone(2.0, sample_rate, channels=channels), sample_rate, name="source.wav")
+    out = tmp_path / f"clip{suffix}"
+    subprocess.run(
+        ["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-i", str(wav), *codec_args, str(out)],
+        check=True, capture_output=True,
+    )  # fmt: skip
+    return out
+
+
+@needs_ffmpeg
+@pytest.mark.parametrize(
+    ("suffix", "codec_args", "needs_conversion"),
+    [
+        (".mp3", ["-c:a", "libmp3lame"], False),  # soundfile reads MP3 itself (libsndfile 1.1+)
+        (".ogg", ["-c:a", "libvorbis"], False),
+        (".flac", [], False),
+        (".m4a", ["-c:a", "aac"], True),  # iPhone / WhatsApp voice notes
+        (".webm", ["-c:a", "libopus"], True),  # what browsers record
+    ],
+)
+def test_common_formats_become_16k_mono(tmp_path, suffix, codec_args, needs_conversion):
+    path = encode(tmp_path, suffix, codec_args)
+    result = load_and_check(path)
+    assert result.sample_rate == TARGET_SAMPLE_RATE
+    assert result.samples.ndim == 1
+    assert abs(len(result.samples) - 2 * TARGET_SAMPLE_RATE) < 0.1 * TARGET_SAMPLE_RATE  # about 2 s; codecs pad a bit
+    assert any("2 channels" in n for n in result.notes)  # stereo still reported after conversion
+    assert any("-> 16000 Hz" in n for n in result.notes)
+    assert any("ffmpeg" in n for n in result.notes) == needs_conversion
+
+
+@needs_ffmpeg
+def test_long_m4a_is_still_rejected(tmp_path, monkeypatch):
+    monkeypatch.setenv("DEMO_MAX_MINUTES", "1")
+    wav = write_wav(tmp_path, tone(65, 16_000), 16_000, name="long.wav")
+    m4a = tmp_path / "long.m4a"
+    subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", str(wav), "-c:a", "aac", str(m4a)], check=True)
+    with pytest.raises(AudioError, match="longer than the 60 s limit"):  # not "61 s": ffmpeg stopped at 61 s
+        load_and_check(m4a)
+
+
+@needs_ffmpeg
+def test_garbage_with_audio_name_fails_cleanly(tmp_path):
+    path = tmp_path / "voice.m4a"
+    path.write_bytes(b"not really audio" * 100)
+    with pytest.raises(AudioError, match="Supported formats"):
+        load_and_check(path)
+
+
+def test_without_ffmpeg_m4a_gives_clear_message(tmp_path, monkeypatch):
+    path = tmp_path / "voice.m4a"
+    path.write_bytes(b"pretend m4a" * 100)
+    monkeypatch.setattr(audio_checks.shutil, "which", lambda name: None)
+    with pytest.raises(AudioError, match="install ffmpeg"):
+        load_and_check(path)
+
+
+def test_stuck_conversion_times_out(tmp_path, monkeypatch):
+    path = tmp_path / "voice.m4a"
+    path.write_bytes(b"pretend m4a" * 100)
+    monkeypatch.setattr(audio_checks.shutil, "which", lambda name: "/usr/bin/ffmpeg")
+
+    def stuck(*args, **kwargs):
+        raise subprocess.TimeoutExpired(cmd="ffmpeg", timeout=60)
+
+    monkeypatch.setattr(audio_checks.subprocess, "run", stuck)
+    with pytest.raises(AudioError, match="took too long"):
         load_and_check(path)

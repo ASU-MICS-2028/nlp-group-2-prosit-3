@@ -1,0 +1,55 @@
+# M3 evidence: demo accepts more audio formats (branch demo-audio-formats, before commit)
+
+Date: 2026-12-05. Python 3.13.18, soundfile 0.14.0 libsndfile 1.2.2, ffmpeg version 6.1.1-3ubuntu5. Test audio is a 2 s stereo 44.1 kHz tone encoded by ffmpeg; no real voice notes.
+
+$ pytest -v tests/test_audio_checks.py tests/test_pipeline.py tests/test_app.py
+tests/test_audio_checks.py::test_good_16k_mono_passes_unchanged PASSED   [  3%]
+tests/test_audio_checks.py::test_44k_is_downsampled_with_note PASSED     [  6%]
+tests/test_audio_checks.py::test_8k_is_upsampled_with_warning PASSED     [  9%]
+tests/test_audio_checks.py::test_stereo_is_mixed_to_mono PASSED          [ 12%]
+tests/test_audio_checks.py::test_no_file_given[None] PASSED              [ 15%]
+tests/test_audio_checks.py::test_no_file_given[] PASSED                  [ 18%]
+tests/test_audio_checks.py::test_missing_file PASSED                     [ 21%]
+tests/test_audio_checks.py::test_zero_byte_file PASSED                   [ 24%]
+tests/test_audio_checks.py::test_not_audio_file PASSED                   [ 27%]
+tests/test_audio_checks.py::test_valid_header_but_no_frames PASSED       [ 30%]
+tests/test_audio_checks.py::test_too_long PASSED                         [ 33%]
+tests/test_audio_checks.py::test_silent PASSED                           [ 36%]
+tests/test_audio_checks.py::test_common_formats_become_16k_mono[.mp3-codec_args0-False] PASSED [ 39%]
+tests/test_audio_checks.py::test_common_formats_become_16k_mono[.ogg-codec_args1-False] PASSED [ 42%]
+tests/test_audio_checks.py::test_common_formats_become_16k_mono[.flac-codec_args2-False] PASSED [ 45%]
+tests/test_audio_checks.py::test_common_formats_become_16k_mono[.m4a-codec_args3-True] PASSED [ 48%]
+tests/test_audio_checks.py::test_common_formats_become_16k_mono[.webm-codec_args4-True] PASSED [ 51%]
+tests/test_audio_checks.py::test_long_m4a_is_still_rejected PASSED       [ 54%]
+tests/test_audio_checks.py::test_garbage_with_audio_name_fails_cleanly PASSED [ 57%]
+tests/test_audio_checks.py::test_without_ffmpeg_m4a_gives_clear_message PASSED [ 60%]
+tests/test_audio_checks.py::test_stuck_conversion_times_out PASSED       [ 63%]
+tests/test_pipeline.py::test_good_audio_gives_text_and_draft_warning PASSED [ 66%]
+tests/test_pipeline.py::test_resample_note_reaches_the_result PASSED     [ 69%]
+tests/test_pipeline.py::test_bad_audio_gives_message_not_crash PASSED    [ 72%]
+tests/test_pipeline.py::test_empty_transcript_is_flagged PASSED          [ 75%]
+tests/test_pipeline.py::test_model_returning_none_is_flagged PASSED      [ 78%]
+tests/test_pipeline.py::test_model_crash_gives_message PASSED            [ 81%]
+tests/test_pipeline.py::test_out_of_memory_gives_message PASSED          [ 84%]
+tests/test_app.py::test_good_clip_shows_transcript_and_draft_warning PASSED [ 87%]
+tests/test_app.py::test_no_audio_shows_message PASSED                    [ 90%]
+tests/test_app.py::test_crashing_model_shows_message PASSED              [ 93%]
+tests/test_app.py::test_resample_note_is_shown PASSED                    [ 96%]
+tests/test_app.py::test_page_builds_when_gradio_is_installed SKIPPED     [100%]
+======================== 32 passed, 1 skipped in 2.61s =========================
+
+$ pytest -q tests/test_app.py   (with gradio 6.31.0 installed)
+5 passed in 2.59s
+
+$ pytest -q   (whole suite, gradio not installed)
+82 passed, 2 skipped in 2.04s (after review fix: long converted clips say "longer than 60 s")
+
+## Update: long recordings (5 Dec)
+$ pytest -q   (whole suite, gradio not installed)
+88 passed, 2 skipped in 2.30s
+$ pytest -q tests/test_app.py   (gradio 6.31.0 installed)
+5 passed in 2.20s
+
+Manual: 41 min 08 s stereo 44.1 kHz AAC tone (.m4a, made with ffmpeg) through make_handler with the stub model:
+  transcript for 2468.0 s of audio; notes: converted with ffmpeg, long-recording warning, 2 channels -> mono, 44100 -> 16000 Hz
+  11.0 s wall time, 1692 MB peak memory (this cloud machine, CPU only). Real model time NOT measured.
