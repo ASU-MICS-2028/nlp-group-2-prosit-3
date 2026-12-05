@@ -5,6 +5,7 @@
 | 2026-11-19 | Perfect | Repo skeleton and knowledge/understanding.md | Claude Code | TBD: read every file and ran the self-test |
 | 2026-11-24 | Elise | M0 ADR-2 pilot clip proposal and PR handoff | Codex | Elise confirmed the split, accent, domain, reference transcript, and audio playback in Hugging Face. |
 | 2026-11-24 | Opei | E1 WER code, tests, learnings note, ADR-3 draft | Claude Code | TBD: read every line, re-work the 5 viva answers by hand |
+| 2026-11-24 to 2026-11-30 | Nana | ADR-4 draft; M3 input checks, stub pipeline and tests; learnings/demo-deploy.md | Claude Code | TBD (Nana): read every line, run the tests, check each ADR-4 claim against the docs |
 | 2026-12-01 | Perfect | ADR-1 model choice: read AfriSpeech-200 Table 4 and model cards, drafted ADR-1 and learnings/models.md | Claude Code | TBD: open Table 4 in the PDF and confirm the quoted numbers |
 | 2026-12-01 | Perfect | Q1 section draft (RNNs, LSTM, CTC) + 5 sources confirmed from abstracts | Claude Code | TBD: read each abstract, rewrite draft in own words; worked example re-computed in Python |
 | 2026-12-01 | Opei | M3 Gradio page, Whisper adapter, eval runner (covering Nana) | Claude Code | TBD: run the demo with whisper-small on the laptop and read every line |
