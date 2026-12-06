@@ -55,8 +55,8 @@ Rotation rule: everyone runs the whole pipeline once on 10 clips and writes one 
 |---|---|---|---|
 | Code on GitHub | Elise | repo URL in README | todo |
 | GitHub link on page 1 of slides | Nana | slides/Prosit3_Group2_Presentation.pptx (slide 1) | done (deck added 5 Dec by Opei, covering Nana) |
-| GitHub link on page 1 of report | Nana | report PDF | todo |
-| Report under 10 pages, ACL-style (PDF: "similar to ACL or other NLP publications"; we use the official ACL template) | Nana | report PDF | todo |
+| GitHub link on page 1 of report | Nana | report PDF | done (report/final/Ayamra_Dictation_ACL_Report_v7.pdf, page 1 under the authors; added by Opei, covering Nana) |
+| Report under 10 pages, ACL-style (PDF: "similar to ACL or other NLP publications"; we use the official ACL template) | Nana | report PDF | done: v7 is 9 pages including references, two-column ACL-style layout made in Word (not the official LaTeX template); report/final/ |
 | Report content: answers Q1-Q4 with a scholarly case (rubric: Section A 20%) | all, split per outline | report/outline.md | todo |
 | Report: implementation and results (rubric: Section B 20%) | all, split per outline | evidence/ + experiments/log.md | todo |
 | Report: writing quality (rubric: 5%) | Nana (integrator) | final PDF | todo |
