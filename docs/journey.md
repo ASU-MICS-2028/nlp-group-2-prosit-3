@@ -153,3 +153,15 @@ result, as long as we say exactly what it is a result about.
 ### 2026-12-05 · Opei (Evaluation, covering Demo) · Slides in the repo
 The 10-minute talk deck is now in slides/, so the whole team presents from the same file and the GitHub link on
 slide 1 can be checked against the brief. Uploading it to Canvas is still a separate step.
+
+### 2026-12-06 · Nana (Demo; Integrator) · Sources we cite, and a script for the demo video
+Reviewing the final report (v7), I found twelve papers we cite that nobody had recorded reading, while a table
+caption said each number was "checked against its paper". My AI could not reach the paper websites from its
+session, so instead of guessing we listed all twelve in the reading list as "check it exists", with what each one
+supports and who should check it. Comparing Elise's Q3 with v7 also showed that a figure she had left out on purpose
+(Whisper's 680,000 hours) had come back without her knowing, so that goes into my review.
+
+With the presentation two days away, the bigger worry was the live demo failing. I wrote a step-by-step script for
+Opei to record a short video with the real Whisper model: a clean clip, a clip where "suppository" becomes
+"supervisory", the DRAFT warning, a phone recording and two bad files. The rule I care most about: we show whatever
+the model really writes, and we don't re-record to make it look better.
