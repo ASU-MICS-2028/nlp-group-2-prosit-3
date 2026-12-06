@@ -466,7 +466,7 @@ pre-trained on large, varied audio lose far less accuracy on African-accented sp
 Whisper model run inside the hospital, fine-tuned on its doctors' speech once that is tested, followed by a dictation layer and a mandatory clinician check (Q3). Our prototype and
 measurements show this can be built with open tools on free compute (Q4): whisper-small reached WER 0.3065 on 20
 clinical Setswana clips, and its remaining errors show exactly where adaptation and human review are needed.
-Our own small RNN, trained from scratch on about 5 hours, reached only WER 1.0217 on the same clips, which shows how much a pre-trained start is worth at Ayamra's scale. Next steps: fine-tune on AfriSpeech clinical speech, add spoken-command
+Our own small RNN, trained from scratch on about 5 hours, reached only WER 1.0217 on the same clips, which shows how much a pre-trained start is worth at Ayamra's scale. Next steps: fine-tune on Ayamra's own consented dictations, add spoken-command
 rules, and test on a larger set covering more accents.
 
 # Member Contributions
