@@ -11,7 +11,7 @@ Add a source here only when we actually use it. Status: sure | check it exists |
 | Gradio docs, Audio component (search "gradio Audio component docs") | ADR-4 demo tool | sure it exists; not yet read | |
 | Hugging Face Spaces docs, overview and free hardware (search "Hugging Face Spaces overview") | ADR-4, C3 deployment | check it exists (free-tier limits) | |
 | Streamlit docs, audio input widget (search "streamlit audio input") | ADR-4 alternative | check it exists | |
-| Olatunji et al. (2023), AfriSpeech-200: Pan-African Accented Speech Dataset for Clinical and General Domain ASR, TACL (arXiv 2310.00274) | ADR-1 model choice (Table 4 benchmark), Q2 | verified 2026-12-01 (Table 4 read via web fetch; check in PDF before citing) | Perfect + Claude |
+| Olatunji et al. (2023), AfriSpeech-200: Pan-African Accented Speech Dataset for Clinical and General Domain ASR, TACL (arXiv 2310.00274) | ADR-1 model choice (Table 4 benchmark), Q2 | verified 2026-12-01 (Table 4 read via web fetch); Table 4 checked in the PDF 2026-12-06, all quoted numbers match | Perfect + Claude; Elise (PDF check) |
 | openai/whisper-small model card (https://huggingface.co/openai/whisper-small) | ADR-1 main model: size, licence, 30 s limit | verified 2026-12-01 | Perfect + Claude |
 | facebook/wav2vec2-base-960h model card (https://huggingface.co/facebook/wav2vec2-base-960h) | ADR-1 optional model | verified 2026-12-01 | Perfect + Claude |
 | Elman (1990), Finding structure in time, Cognitive Science 14(2) | Q1: what an RNN is | exists, details confirmed 2026-12-01; full text not read | |

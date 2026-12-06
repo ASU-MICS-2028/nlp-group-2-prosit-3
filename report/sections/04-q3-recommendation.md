@@ -1,6 +1,6 @@
 # 4. Our recommendation and why (Q3)
 
-Owner: Elise. Budget: about 1 page. Status: full draft written by Elise 2026-12-05 (AI-assisted review, see docs/ai-tools-usage.md). Before PDF: re-check Table 4 numbers in the paper PDF (ADR-1 read it via a cut-off web fetch). Write in your own words.
+Owner: Elise. Budget: about 1 page. Status: full draft written by Elise 2026-12-05 (AI-assisted review, see docs/ai-tools-usage.md). Write in your own words.
 
 ## 4.1 Recommendation
 We recommend that Ayamra build its dictation system on a pre-trained Whisper transformer rather than an RNN.
@@ -13,9 +13,13 @@ draft note, and a clinician should review and correct it before it is saved to t
 **No labelled hospital data is needed to start.** Whisper can be used to start without any training on Ayamra's
 own data. In our tests, we used whisper-small zero-shot, and it still reached a WER of 0.3065 on our 20 clinical
 Setswana clips (evidence/s1-whisper-small-d1.summary.txt). An RNN, in contrast, must be trained from scratch
-using labelled clips; even our small test model is set to train on about 6 hours of transcribed audio (ADR-5;
-evidence/adr5-train-check.txt). For Ayamra, this means doctors or other medical staff would have to spend time
-transcribing recordings to create training data, which can be costly and time-consuming.
+using labelled clips; even our small test model was trained on about 5 hours of transcribed audio (2,000 clips;
+evidence/s1-rnn-d1.data-summary.txt). For Ayamra, this means doctors or other medical staff would have to spend
+time transcribing recordings to create training data, which can be costly and time-consuming. On the same 20
+clips, whisper-small reached a WER of 0.3065 zero-shot, while our small RNN, trained with our limited data and
+budget, reached a WER of 1.0217, correctly transcribing only 23 of the 323 reference words (experiments/log.md,
+run s1-rnn-d1). This supports Whisper as the stronger starting point: it needed no labelled data, while our small
+RNN, trained from scratch on about 5 hours, produced no usable transcript.
 
 **Accurate enough for a draft, not for a final record.** On our test clips, whisper-small made about one error
 for every three words in the reference transcript (WER 0.3065; 99 errors for 323 words). However, at least 29 of
@@ -57,8 +61,7 @@ on a larger, independently checked test set, or if Ayamra needed live, word-by-w
 devices, a requirement we did not test.
 
 ## Notes (not part of the report text)
-- Before PDF: re-check Olatunji et al. (2023) Table 4 numbers in the paper PDF (ADR-1 read it via a cut-off web fetch).
 - "a very large amount of varied speech" (4.1) is kept vague on purpose: the "680,000 hours" figure is [CHECK].
 - RNNs for streaming on small devices (He et al., 2019): unread; restore that claim only after reading it.
-- evidence/dev-train-duplicates.txt is on PR #26; merge #26 before this section goes into the PDF.
-- When the S1 RNN row exists, add one sentence to R1 or 4.3 with the measured RNN WER (same 20 clips).
+- Table 4 numbers checked in the paper PDF by Elise, 2026-12-06: all match.
+- RNN result (s1-rnn-d1, WER 1.0217) added to R1 on 2026-12-06.

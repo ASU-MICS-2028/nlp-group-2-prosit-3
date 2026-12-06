@@ -80,10 +80,11 @@ Data (D1, D2): viva practice pending.
 Answers use only report/sections/04-q3-recommendation.md, the evidence files it cites, and Olatunji et al. (2023).
 
 1. Q: Your recommendation says Whisper, but you only measured Whisper. How do you know an RNN would not do better?
-   A: We do not know that from our own test yet; the RNN result on the same 20 clips is still TBD. Our reasons are
-   that Whisper needs no labelled hospital data to start (R1), and that pre-training on varied speech copes much
-   better with African accents (R3, Olatunji et al. 2023 Table 4). Section 4.3 says exactly what would change our
-   mind: an RNN with a lower WER on a larger, independently checked test set.
+   A: We measured both on the same 20 clips with the same scoring: whisper-small 0.3065 zero-shot, our small
+   BiLSTM + CTC 1.0217 after training from scratch on about 5 hours (only 23 of 323 words right). That shows our
+   small RNN with our budget did much worse, not that every RNN would. The wider reasons are R1 (no labelled data
+   needed to start) and R3 (pre-training on varied speech copes with accents, Olatunji et al. 2023 Table 4).
+   Section 4.3 says what would change our mind: an RNN with a lower WER on a larger, independently checked test set.
 
 2. Q: WER 0.3065. Does that mean one word in three was wrong?
    A: No. WER = (S + D + I) / N, counted against the reference words. We had S 46, D 1, I 52, N 323, so
