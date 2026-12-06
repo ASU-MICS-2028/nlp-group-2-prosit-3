@@ -153,3 +153,10 @@ result, as long as we say exactly what it is a result about.
 ### 2026-12-05 · Opei (Evaluation, covering Demo) · Slides in the repo
 The 10-minute talk deck is now in slides/, so the whole team presents from the same file and the GitHub link on
 slide 1 can be checked against the brief. Uploading it to Canvas is still a separate step.
+
+### 2026-12-06 · Opei (Evaluation, covering Demo) · Final report in the repo
+Elise's Q3, written in her own words, went into the submission report as version 7, which now lives in report/final/
+next to the slides. Three small changes were made to her section to keep it consistent with the rest of the report:
+one sentence now talks about our RNN rather than all RNNs, the paper numbers come from our own already-checked
+Table 2, and "the model runs inside the hospital" is back because the abstract and ethics section depend on it.
+Lesson: when one person rewrites a section late, read it against the abstract and conclusion, not just on its own.
