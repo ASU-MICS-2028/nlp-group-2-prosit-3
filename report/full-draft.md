@@ -191,25 +191,62 @@ but not the best one for this problem. Section B tests this claim with our own m
 
 ## A.4 Our recommendation (Q3)
 
-We do **not** recommend building Ayamra's system with RNNs. We recommend:
+<!-- Written by Elise (Q3 owner), 2026-12-05; source: report/sections/04-q3-recommendation.md (edit there first). -->
 
-1. **A pre-trained transformer encoder-decoder (Whisper) as the recogniser, run inside the hospital.** Audio and
-   notes never leave Ayamra's network (requirement v). whisper-small (244M parameters, Apache-2.0 licence, per its
-   model card) is a practical starting size; larger sizes did better in Olatunji et al. (2023) where a GPU is
-   available.
-2. **Adapt rather than train from scratch.** Fine-tune on Ayamra's own consented, transcribed dictations and on
-   public accented clinical speech such as AfriSpeech-200, and measure the change on a fixed test set.
-3. **A dictation layer after the model.** Our own results (§B.6) show that doctors say punctuation and numbers
-   aloud ("full stop", "comma", "two"), and these count as errors. Rules that turn spoken commands into
-   punctuation, plus agreed number formats, are needed before the text is usable.
-4. **A clinician checks every transcript.** Even the best model makes errors that change clinical meaning (§B.6),
-   so the system must produce a *draft* note, never a final one.
-5. **RNNs only where they are strongest.** If Ayamra later needs word-by-word streaming on low-power devices, a
-   streaming transducer (RNN-T or a streaming Conformer) can serve that one component (He et al., 2019).
+We recommend that Ayamra build its dictation system on a pre-trained Whisper transformer rather than an RNN.
+Whisper is more suitable for recognising accented clinical speech when little labelled training data is
+available, because it has already learned from a very large amount of varied speech. The system should produce a
+draft note, and a clinician should review and correct it before it is saved to the patient's record.
 
-The reasons are: accuracy (Karita et al., 2019; Table 1), robustness to accents from varied pre-training data
-(Table 2; both models in it are transformers, so it shows the effect of training data, not of architecture), data cost (pre-training
-removes most of the labelling), and fitness for dictation (Whisper's decoder writes punctuated text).
+**Why.**
+
+**No labelled hospital data is needed to start.** Whisper can be used to start without any training on Ayamra's
+own data. In our tests, we used whisper-small zero-shot, and it still reached a WER of 0.3065 on our 20 clinical
+Setswana clips (evidence/s1-whisper-small-d1.summary.txt). An RNN, in contrast, must be trained from scratch
+using labelled clips; even our small test model was trained on about 5 hours of transcribed audio (2,000 clips;
+evidence/s1-rnn-d1.data-summary.txt). For Ayamra, this means doctors or other medical staff would have to spend
+time transcribing recordings to create training data, which can be costly and time-consuming. On the same 20
+clips, whisper-small reached a WER of 0.3065 zero-shot, while our small RNN, trained with our limited data and
+budget, reached a WER of 1.0217, correctly transcribing only 23 of the 323 reference words (experiments/log.md,
+run s1-rnn-d1). This supports Whisper as the stronger starting point: it needed no labelled data, while our small
+RNN, trained from scratch on about 5 hours, produced no usable transcript.
+
+**Accurate enough for a draft, not for a final record.** On our test clips, whisper-small made about one error
+for every three words in the reference transcript (WER 0.3065; 99 errors for 323 words). However, at least 29 of
+the 99 errors (about 30%) are not mishearings: speakers say "full stop" aloud, and some reference transcripts
+contain glued words such as "Ifneeded" (evidence/s1-whisper-small-d1.sensitivity.txt). Other errors change the
+clinical meaning, for example "suppository" became "supervisory" (evidence/s1-whisper-small-d1.csv), and they
+read fluently, so a busy reader might not notice them. This is why we recommend Whisper as a tool that produces a
+draft note, not a final medical record, and why a clinician must review and correct every transcript before it is
+saved.
+
+**Pre-training on varied speech copes with accents.** Models that are pre-trained on large and varied speech cope
+much better with African accents. In the AfriSpeech-200 study, whisper-small had a WER of 0.391 on the AfriSpeech
+test set (general and clinical speech), against 0.717 for wav2vec2-large-960h, even though wav2vec2 was better on
+American audiobooks (0.062 vs 0.167) (Olatunji et al., 2023, Table 4). Both are transformers, so the difference
+comes from the training data, not from the architecture. Whisper is such a pre-trained model, and it is a
+transformer (whisper-small model card), which is why we recommend it for Ayamra's dictation system.
+
+**Runs without special hardware.** Whisper-small transcribed 239 seconds of audio in 43.9 seconds on a laptop
+CPU (Apple M4), without a GPU and with the model already downloaded (evidence/s1-whisper-small-d1.log.txt). This
+suggests that a hospital would not need a dedicated GPU to run it, although we did not test long dictations.
+
+**What Ayamra would need:**
+
+- **A dictation layer to convert spoken punctuation into symbols:** this would reduce errors caused by phrases
+  such as "full stop", which accounted for at least 10 of our 99 errors
+  (evidence/s1-whisper-small-d1.sensitivity.txt).
+- **Fine-tuning using consented recordings from Ayamra's doctors:** this could help Whisper adapt to the doctors'
+  accents and clinical vocabulary beyond its zero-shot performance.
+- **A test set checked for duplicates against the training data:** we found that 73 of the 3,227 clips in the dev
+  split also appear in the training split (evidence/dev-train-duplicates.txt), which could affect the reliability
+  of evaluation.
+- **A larger test set covering more accents and speakers:** our current evaluation used only 20 clips, one accent
+  and four speakers, which limits how confidently we can generalise the results.
+
+**What would change our mind:** we would reconsider our recommendation if an RNN achieved a lower WER than Whisper
+on a larger, independently checked test set, or if Ayamra needed live, word-by-word transcription on small
+devices, a requirement we did not test.
 
 ---
 
