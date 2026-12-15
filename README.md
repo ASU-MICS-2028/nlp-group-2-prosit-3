@@ -12,3 +12,9 @@ We ask whether RNNs (the consultant's advice) are the right tool for AfriSpeech-
   - Score a model on clips: `python -m evaluation.run_eval manifest.csv --model openai/whisper-small --out evidence/<run-name> --by accent` (manifest columns: `id, audio_path, reference, accent, domain`)
 
 Current stage → see [PLAN.md](PLAN.md)
+
+## From Prosit 3 to the final project
+We continue this repo for the final project: a speech-to-clinical-note pipeline for Twi and accented English that
+fine-tunes Whisper and measures omitted and invented facts. It picks up the open Prosit 3 items C2 (fine-tuning) and C1
+(wider test set). Start with [docs/final-project-brief.md](docs/final-project-brief.md) and ADR-7 in
+[docs/decisions.md](docs/decisions.md); tasks are the "Final project" section of [PLAN.md](PLAN.md).

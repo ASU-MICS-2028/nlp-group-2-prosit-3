@@ -164,3 +164,17 @@ before D1 is marked done.
   risk choosing results; both models are scored on it equally.
 - Gave up: a test set made only of clinical sentences.
 - Options considered (cost, risk): drop it and re-score (cheap; looks like picking results); keep and disclose (chosen).
+
+## Final project
+
+### ADR-7: final project is a faithful speech-to-clinical-note pipeline (Twi and accented English)
+- Status: proposed (Perfect, 2026-12-15; team to confirm)
+- Date: 2026-12-15
+- Chose: continue Prosit 3 into a pipeline audio -> transcript -> note, fine-tune Whisper-small with LoRA, and measure
+  omitted and invented clinical facts (docs/final-project-brief.md).
+- Why: it finishes what Prosit 3 left open (C2 fine-tuning, C1 wider test set), trains a model, has a real African
+  clinical use, and the harm of a wrong note gives the ethics section a concrete case. The whole team speaks Twi.
+- Gave up: a patient-to-nurse translator (MHCA: too wide, app-heavy); Mesora with safe APIs and Mesora with voice input
+  (mostly prompting an LLM, little training); names-in-ASR and Twi-English code-switching (riskier data).
+- Options considered (cost, risk): above. Main risks: Twi data licence unverified, LoRA fit on a T4 untested, note-LLM
+  not chosen (ADR-8).
