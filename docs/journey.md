@@ -153,3 +153,11 @@ result, as long as we say exactly what it is a result about.
 ### 2026-12-05 · Opei (Evaluation, covering Demo) · Slides in the repo
 The 10-minute talk deck is now in slides/, so the whole team presents from the same file and the GitHub link on
 slide 1 can be checked against the brief. Uploading it to Canvas is still a separate step.
+
+### 2026-12-15 · Perfect (Models) · Choosing the final project
+After the Prosit 3 exams the lecturer's feedback was that our RNN-versus-Whisper comparison was not fair and that
+another group had fine-tuned Whisper. We brainstormed several ideas (a patient-to-nurse translator, an API-building
+assistant, spoken names, code-switching) and a teammate's shortlist. We chose a speech-to-clinical-note pipeline because
+it finishes our own open items (fine-tuning and a wider test set) and its main risk, a wrong medical note, is something
+we can measure. We then wrote a brief and ran first checks. Those checks were search summaries only: the Twi dataset
+licence is still unknown and nothing has been run on Colab yet, so the plan stays proposed until we confirm them.

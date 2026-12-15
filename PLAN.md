@@ -50,6 +50,17 @@ Rotation rule: everyone runs the whole pipeline once on 10 clips and writes one 
 |---|---|---|---|---|---|
 | C3 | Deployment | Opei (for Nana) | M3 | reachable demo | todo |
 
+## Final project (proposed 2026-12-15, see docs/final-project-brief.md and ADR-7; continues Prosit 3 S1/C1/C2)
+| ID | Task | Owner | Blocked-by | Done-when | Status |
+|---|---|---|---|---|---|
+| F0 | Feasibility checks: Twi data licence, LoRA on T4, note LLM | Perfect | none | each check has a source or a Colab log in evidence/ | doing (search summaries only: evidence/f0-feasibility-checks.md; nothing run yet) |
+| F1 | Test set: 15-20 role-played scenarios with gold fact lists, recorded in Twi, English, mixed | Elise | none | manifest + gold facts script, no audio committed | todo |
+| F2 | LoRA fine-tune of Whisper-small vs zero-shot | Perfect | F0 checks 1-2 | WER/CER change on F1 in experiments/log.md | todo |
+| F3 | Note generator (transcript only, links to segments) | Perfect | F0 check 3, ADR-8 | notes for all F1 clips | todo |
+| F4 | Fact scoring: recall, inventions, critical errors, hand-scored sample | Opei | F1, F3 | scores + agreement in evidence/ | todo |
+| F5 | Ethics section and literature | Elise + Nana | none | cited sources in knowledge/reading-list.md | todo |
+| F6 | Report (4-7 pages) incl. each member's contribution; repo link on page 1 | Nana | F2, F4 | PDF in report/ | todo |
+
 ## Deliverables checklist
 | Item | Owner | Proof file | Status |
 |---|---|---|---|
